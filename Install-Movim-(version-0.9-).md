@@ -1,5 +1,3 @@
-# Install Movim (version 0.9+)
-
 This tutorial describe the different steps that you need to do to deploy Movim on your webserver. It can be follow from the version 0.9 (included).
 
 # Get-Started
