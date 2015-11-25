@@ -9,7 +9,7 @@ It also communicates with an [SQL](https://en.wikipedia.org/wiki/SQL) type datab
 Movim therefore provides a set of tools and APIs for communicating information to:
   * The XMPP server, through the library [Moxl - for Movim XMPP Library](https://github.com/edhelas/moxl)
   * The database, via the library [Modl - for Movim Data Layer](https://github.com/edhelas/moxl)
-  * The browser, thanks to the RPC component (Remote Call Process) and system Widgets
+  * The browser, thanks to the RPC component (Remote Call Process) and system [Widgets](https://github.com/edhelas/movim/wiki/Anatomy-of-a-Widget)
 
 All these components are orchestrated by a minimalist heart in charge of:
   * Loading the pages (via a slightly adapted  [Model-View-Controller](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller) system)
@@ -18,7 +18,7 @@ All these components are orchestrated by a minimalist heart in charge of:
   * Rewriting URL and generating Roads (via the `Route` class)
   * Managing internationalization (via the `i18n` class)
   * Managing Configuration
-  * Loading Widgets and their interconnection to the rest of the system
+  * Loading [Widgets](https://github.com/edhelas/movim/wiki/Anatomy-of-a-Widget) and their interconnection to the rest of the system
 
 ## Structure of the code
 The source of Movim is organized in a [Ruby on Rails](https://en.wikipedia.org/wiki/Ruby_on_Rails) like structure.
@@ -30,7 +30,7 @@ This directory contains the entire Movim "application" built over the heart and 
   * **helpers** containing basic functions for the developer (date, string, timezone management…)
   * **models** containing the models used in Movim through the [Modl](https://github.com/edhelas/moxl) library
   * **views** gathering the views of the project, most of the time linked to a controller
-  * **widgets** containing all the Widgets of the project
+  * **widgets** containing all the [Widgets](https://github.com/edhelas/movim/wiki/Anatomy-of-a-Widget) of the project
 
 ### lib 
 This directory contains all the libraries of the project.
@@ -43,7 +43,7 @@ This directory contains all the external libraries loaded using the PHP dependen
   * [Moxl - Movim XMPP Library](https://github.com/edhelas/moxl)
   * [Modl - Movim Data Layer](https://github.com/edhelas/modl)
   * The [Markdown](http://daringfireball.net/projects/markdown/) library which lets you layout your posts in Movim and convert them into XHTML
-  * The [RainTPL](http://raintpl.com/) library which is the bound between views and Widgets
+  * The [RainTPL](http://raintpl.com/) library which is the bound between views and [Widgets](https://github.com/edhelas/movim/wiki/Anatomy-of-a-Widget)
   * The [Ratchet](http://socketo.me/) library to handle and manage the Movim daemon and the WebSockets
 
 ### locales
@@ -53,10 +53,10 @@ You will find all the internationalization files in this directory. We use [Gett
 The heart of the architecture of Movim is contained in this directory. You will find several classes including :
   * **Cache** which is used for storing data that need to be kept between user sessions into database
   * **Session** is quite similar to Cache but only stores data for one session (in the memory)
-  * **Event** is the link between the [Modl](https://github.com/edhelas/modl) library and the Widgets.
+  * **Event** is the link between the [Modl](https://github.com/edhelas/modl) library and the [Widgets](https://github.com/edhelas/movim/wiki/Anatomy-of-a-Widget)
   * **Picture** generates the URL of the images, creates the corresponding thumbnails and keeps them stocked
   * **Route** generates the links with the controllers and views and makes URL rewriting possible
-  * **RPC** works with Event to let the Widgets communicate directly with the browser
+  * **RPC** works with Event to let the [Widgets](https://github.com/edhelas/movim/wiki/Anatomy-of-a-Widget) communicate directly with the browser
   * **SessionX** is similar to Session but deals with the XMPP session (which is crucial for Movim to work properly)
   * **User** stores the current status of the user
   * **Utils** contains lots of useful functions you will be able to call wherever you want in Movim and that can complete some classical PHP functions
