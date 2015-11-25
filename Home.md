@@ -6,7 +6,7 @@ On this Wiki you can find all the documentation relative to the Movim project.
 ## Develop 
 The whole Movim source code and the bug tracker are available on this GitHub.
 
-If you want to know more about the Movim framework have a look at the [Movim Core Architecture](https://github.com/edhelas/movim/wiki/Movim-Core-Architecture) page.
+If you want to know more about the Movim framework have a look at the [Movim Core Architecture](https://github.com/edhelas/movim/wiki/Movim-Core-Architecture) and [Anatomy of a Widget](https://github.com/edhelas/movim/wiki/Anatomy-of-a-Widget) pages.
 
 ## Libraries
 ### Moxl
