@@ -1,1 +1,16 @@
-Welcome to the movim wiki!
+On this Wiki you can find all the documentation relative to the Movim project. 
+
+## Install 
+  * [General installation tutorial](https://github.com/edhelas/movim/wiki/Install-Movim)
+
+## Develop 
+The whole Movim source code and the bug tracker are available on this GitHub.
+
+If you want to know more about the Movim framework have a look at the [Movim Core Architecture](https://github.com/edhelas/movim/wiki/Movim-Core-Architecture) page.
+
+## Libraries
+### Moxl
+[Movim XMPP Library](https://github.com/edhelas/moxl) - The official XMPP library of the Movim project.
+
+### Modl 
+[Movim Data Layer](https://github.com/edhelas/modl) - The database library of the project.
