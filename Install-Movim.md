@@ -1,10 +1,10 @@
-This tutorial describe the different steps that you need to do to deploy Movim on your webserver. It can be follow from the version 0.9 (included).
+This tutorial describes the different steps that you need to take to deploy Movim on your webserver. It can be follow from version 0.9 (included).
 
 # Get-Started
 
 Movim requires some dependencies to be setup properly.
   * A fully working webserver like Apache or Nginx ([http://nginx.org/en/docs/http/websocket.html](version 1.3.13 minimal))
-  * A root access by SSH with the access to the webserver user (most of the time via the user www-data)
+  * Root access by SSH with access to the webserver user (most of the time via the user www-data)
   * A database server like MySQL or PostgreSQL with a schema for Movim
   * PHP 5.3 minimum with :
      * Curl (package ''php5-curl'')
@@ -13,43 +13,43 @@ Movim requires some dependencies to be setup properly.
 
 # General behaviour
 
-It's mandatory to understand a bit the general architecture of the project before trying to deploy it.
+It's mandatory to understand the general architecture of the project to a certain extent before trying to deploy it.
 
-When you use it, Movim act as an intermediary software between the users browsers and their XMPP servers. All the data that are sent and received by theses two elements are managed by the Movim core, some of them are also saved in a database (for a cache purpose).
+When you use Moving, it acts as an intermediary between the user's browser and his/her XMPP server. All the data that is sent and received by these two parties are managed by the Movim core, some of them are also saved in a database (for cache purposes).
 
-From the browser perspective all the communications with Movim are made using WebSockets (except the "default" page loading). Theses sockets are proxified through your web-server to the Movim daemon. On the XMPP side Movim is connecting using pure TCP connections (like every XMPP clients).
+From the browser perspective, all communication with Movim is done using WebSockets (except the "default" page loading). Theses sockets are proxied through your web-server to the Movim daemon. On the XMPP side Movim is connecting using pure TCP connections (like every XMPP client).
 
-So all theses streams will be managed by the Movim daemon. This daemon need here to be launched with the same user and rights than the web-server (most of the time using the www-data user).
+So all theses streams will be managed by the Movim daemon. This daemon needs to be launched with the same user and rights as the web-server (most of the time using the ``www-data`` user).
 
 # Installation
 
 ## Stable version
 
-The Movim source code is not available for now on a packaged version, please follow the next paragraph.
-You simply have to extract it and put in on your web server.
+The Movim source code is not available in a packaged version for now, please follow the next paragraph.
+You simply have to clone it from git and put it on your web server.
 The package contains everything to make Movim run on your system.
 
 _The next part is only required for those who want to install the development version. If you took the Movim package from the repository please jump to the next chapter and go directly to the Deployment section._
 
 ## Development version (repository)
 
-The development version of Movim only comes with the core of the project. To install the dependencies you need to install a couple of code managers to download their source codes from the different repositories. 
+The development version of Movim only comes with the core of the project. To install the dependencies you need to install a couple of version control systems to download the source codes from the different source repositories. 
 
-    # Install Git and Mercurial so composer can clone the dependencies into your project
+    # Install Git and Mercurial so the composer can clone the dependencies into your project
     apt-get install git mercurial
 
 ### Downloading
 
-Git is required to get properly the source-code from the official repository. We recommend to execute the following commands with the `www-data` user (which is the common user for most of the GNU/Linux web servers). 
+Git is required to properly get the source code from the official repository. We recommend to execute the following commands with the `www-data` user (which is the common user for most of the GNU/Linux web servers). 
 
     cd /var/www/ # Server directory
     sudo -s -u www-data # We use the web-server user
-    git clone https://github.com/edhelas/movim.git # We copy the source-code from the repository
+    git clone https://github.com/edhelas/movim.git # We copy the source code from the repository
     cd movim  
 
-### Dependencies installation
+### Dependency installation
 
-Movim uses several dependencies to work properly. Theses libraries are managed using [https://getcomposer.org/](Composer). 
+Movim requires several dependencies to work properly. These libraries are managed using [https://getcomposer.org/](Composer). 
 You can install Composer in the Movim directory using the following command.
 
     curl -sS https://getcomposer.org/installer | php
@@ -73,15 +73,15 @@ If the update come with some database changes, please check in the Administratio
 
 This part of the tutorial can be followed for the stable and testing installation. They need to be applied **in the correct order**.
 
-## 1. Right check
+## 1. Rights check
 
-Movim need to have the right to create some folders in its root folder to be deployed properly.
-You can easily fix this with something like theses few lines. You don't need to apply theses rights recursively, only the root folder need to be writable. 
+Movim needs to have the right to create some folders in its root folder to be deployed properly.
+You can easily fix this with something like theses few lines. You don't need to apply theses rights recursively, only the root folder needs to be writable. 
 
     # Use the root user to do the chown
     chown www-data movim/
 	
- As soon as Movim will have the correct write rights, it will create several folders:
+ As soon as Movimhas the correct write rights, it will create several folders:
 
   * **log/** for the PHP logs
   * **users/** for the users pictures
@@ -97,7 +97,7 @@ Movim needs to be connected to a database to work properly. Rename the example f
 
 ## 3. Start the daemon
 
-To let the browser communicate with the Movim server you nee to launch the daemon. It also need to be launched using the webserver user.
+To let the browser communicate with the Movim server you need to launch the daemon. It also needs to be launched using the webserver user.
 
     sudo -s -u www-data # if you are on Ubuntu
 
@@ -116,13 +116,13 @@ If everything run fine you should see :
     Encrypted Public WebSocket URL : wss://pod.movim.eu/ws/
 
 
-This daemon will be killed once you close your console. Use a command like `screen` (see [http://www.rackaid.com/blog/linux-screen-tutorial-and-how-to/(How To Use Linux Screen)) to keep the console open, even after your disconnection.
+This daemon will be killed once you close your console. Use a command like `screen` (see [http://www.rackaid.com/blog/linux-screen-tutorial-and-how-to/(How To Use Linux Screen)) or `tmux` to keep the console open, even after your disconnection.
 
 ## 4. Configure your webserver 
 
 When you launch the daemon, it will generate the configuration to apply to your webserver to "proxify" the WebSockets.
 
-Theses configurations are generated and should fit with your configuration.
+Theses configurations are generated and should fit your configuration.
 
 Here is an example of generated configuration.
 
