@@ -65,7 +65,7 @@ You can also update your current Movim instance with the following lines (check 
 
     cd /var/www/movim/
     git pull # To update the Movim source-code
-    php composer.phar update # To update the libraries
+    php composer.phar install # To update the libraries
 
 If the update come with some database changes, please check in the Administration Panel (Database tab) if Movim ask you to update it.
 
