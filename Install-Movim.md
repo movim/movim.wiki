@@ -1,4 +1,4 @@
-This tutorial describes the different steps that you need to take to deploy Movim on your webserver. It can be follow from version 0.9 (included).
+This tutorial describes the different steps you need to take to deploy Movim on your webserver. It can be followed from version 0.9 (included).
 
 # Get-Started
 
@@ -17,9 +17,9 @@ It's mandatory to understand the general architecture of the project to a certai
 
 When you use Moving, it acts as an intermediary between the user's browser and his/her XMPP server. All the data that is sent and received by these two parties are managed by the Movim core, some of them are also saved in a database (for cache purposes).
 
-From the browser perspective, all communication with Movim is done using WebSockets (except the "default" page loading). Theses sockets are proxied through your web-server to the Movim daemon. On the XMPP side Movim is connecting using pure TCP connections (like every XMPP client).
+From the browser perspective, all communication with Movim is done using WebSockets (except the "default" page loading). These sockets are proxied through your web-server to the Movim daemon. On the XMPP side Movim is connecting using pure TCP connections (like every XMPP client).
 
-So all theses streams will be managed by the Movim daemon. This daemon needs to be launched with the same user and rights as the web-server (most of the time using the ``www-data`` user).
+So all these streams will be managed by the Movim daemon. This daemon needs to be launched with the same user and rights as the web-server (most of the time using the ``www-data`` user).
 
 # Installation
 
