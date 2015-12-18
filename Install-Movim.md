@@ -49,7 +49,7 @@ Git is required to properly get the source code from the official repository. We
 
 ### Dependency installation
 
-Movim requires several dependencies to work properly. These libraries are managed using [https://getcomposer.org/](Composer). 
+Movim requires several dependencies to work properly. These libraries are managed using [Composer](https://getcomposer.org/). 
 You can install Composer in the Movim directory using the following command.
 
     curl -sS https://getcomposer.org/installer | php
