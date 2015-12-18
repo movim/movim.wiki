@@ -5,7 +5,7 @@ This tutorial describes the different steps you need to take to deploy Movim on 
 Movim requires some dependencies to be setup properly.
   * A fully working webserver like Apache or Nginx ([version 1.3.13 minimal](http://nginx.org/en/docs/http/websocket.html))
   * Root access by SSH with access to the webserver user (most of the time via the user www-data)
-  * A database server like MySQL or PostgreSQL **with a schema for Movim** (more info in [Database configuration](https://github.com/edhelas/movim/wiki/Install-Movim#2-database-configuration))
+  * A database server like MySQL or PostgreSQL **with a schema for Movim** (more info in [Database Configuration](https://github.com/edhelas/movim/wiki/Install-Movim#2-database-configuration))
   * **PHP 5.3 minimum** with :
      * Curl (package ''**php5-curl**'')
      * PHP ImageMagick and GD for the picture processing (package ''**php5-imagick**'' and ''**php5-gd**'')
