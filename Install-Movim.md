@@ -137,7 +137,7 @@ If everything runs as expected you should see:
     Encrypted Public WebSocket URL : wss://pod.movim.eu/ws/
 
 
-This daemon will be killed once your console is closed. Use a command like `screen` (see [http://www.rackaid.com/blog/linux-screen-tutorial-and-how-to/(How To Use Linux Screen)) or `tmux` to keep the console open, even after your disconnection.
+This daemon will be killed once your console is closed. Use a command like `screen` (see [How To Use Linux Screen](http://www.rackaid.com/blog/linux-screen-tutorial-and-how-to/)) or `tmux` to keep the console open, even after your disconnection.
 
 ## 4. Configure your web server 
 
