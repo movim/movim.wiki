@@ -128,7 +128,8 @@ Then launch the daemon with two mandatory parameters:
 
 ```
 cd /var/www/movim
-php daemon.php {public url of your pod} {port used by the daemon} # we launch the daemon
+# we launch the daemon
+php daemon.php {public url of your pod} {port used by the daemon} 
 ```
 
 If everything runs as expected you should see:
