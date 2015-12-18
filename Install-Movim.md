@@ -105,8 +105,10 @@ Then launch the daemon with two mandatory parameters:
 * The **public** URL of Movim, for the official pod it is `http://pod.movim.eu/`, don't forget the `/` at the end.
 * The port used by the daemon, 8080 in our case.
 
-    cd /var/www/movim
-    php daemon.php {public url of your pod} 8080 # we launch the daemon
+```
+cd /var/www/movim
+php daemon.php {public url of your pod} 8080 # we launch the daemon
+```
 
 If everything run fine you should see:
 
