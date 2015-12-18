@@ -116,7 +116,7 @@ It is not advised to keep the same values when you go to production, rename the 
 
 ## 3. Start the daemon
 
-To let the browser communicate with the Movim server you need to launch the daemon. It also needs to be launched using the web server user.
+To let the browser communicate with the Movim server, you need to launch the daemon. It also needs to be launched using the web server user.
 
     sudo -s -u www-data # if you are on Ubuntu
 
