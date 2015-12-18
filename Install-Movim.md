@@ -124,7 +124,7 @@ This daemon will be killed once you close your console. Use a command like `scre
 
 When you launch the daemon, it will generate the configuration to apply to your webserver to "proxify" the WebSockets.
 
-Theses configurations are generated and should fit your configuration.
+These configurations are generated and should fit your configuration.
 
 Here is an example of generated configuration.
 
@@ -162,6 +162,7 @@ Now that everything is setup you can configure Movim using the Admin Panel :
 
 `http://localhost/movim/?admin`
 
-Here you can change the default `admin` and `password` credential by your personals one. 
+The default credentials are `admin` and `password`. 
+This page will also let you reset these values to more secure ones. 
 
 Some of the configuration elements are only applied after the reboot of the daemon.
