@@ -3,6 +3,9 @@ On this Wiki you can find all the documentation relative to the Movim project.
 ## Install 
   * [General installation tutorial](https://github.com/edhelas/movim/wiki/Install-Movim)
 
+### XMPP Servers
+  * [Configure your ejabberd server](https://github.com/movim/movim/wiki/Configure%20ejabberd)
+
 ## Develop 
 The whole Movim source code and the bug tracker are available on this GitHub.
 
