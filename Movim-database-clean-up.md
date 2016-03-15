@@ -26,10 +26,16 @@ for all Movim tables:
 `subscription`
 `tag`
 
+## Erase table config
 
-Drop table config.
+    DROP TABLE `config`
 
-Execute php mud.php db set.
+## Re-create tables
+
+Execute
+
+    php mud.php db set.
+
 It will re-create the config table.
 
 The admin account is reset to admin/password.
