@@ -1,9 +1,7 @@
-ejabberd's PubSub configuration should be tweaked a bit in order to make it work well with Movim. 
+You should use ejabberd 14.12 or newer, as the PEP support in older versions is buggy.
 
-For example, Movim uses PEP nodes for microblogging, and by default, ejabberd stores only the most recent posting. ejabberd allows Movim to increase the number of stored items per PubSub node, but only to up to a maximum
-of 10 items by default.
-
-A PubSub setup such as the following takes care of these and other issues:
+Then, ejabberd's PubSub configuration should be tweaked a bit in order to make it work well with Movim. For example, Movim uses PEP nodes for microblogging, and by default, ejabberd stores only the most recent posting. ejabberd allows Movim to increase the number of stored items per PubSub node, but only to up to a maximum
+of 10 items by default. A PubSub setup such as the following takes care of these and other issues:
 
     access:
       # [...]
