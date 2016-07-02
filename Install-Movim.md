@@ -123,7 +123,7 @@ To let the browser communicate with the Movim server, you need to launch the dae
     sudo -s -u www-data # if you are on Ubuntu
 
 Then launch the daemon with two mandatory parameters:
-* **The public URL of Movim.** For the official pod it is `http://pod.movim.eu/`, for a test on your own machine it could also be `http://localhost/movim/`. **Don't forget the `/` at the end.**
+* **The public URL of Movim.** For the official pod it is `http://pod.movim.eu/`, for a test on your own machine it could also be `http://localhost/movim/`.
 * The port used by the daemon, 8080 in our case.
 
 ```
