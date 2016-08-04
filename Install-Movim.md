@@ -9,7 +9,8 @@ Movim requires some dependencies to be setup properly.
   * **PHP 5.4 minimum** with :
      * Curl (package ''**php5-curl**'')
      * PHP ImageMagick and GD for the picture processing (package ''**php5-imagick**'' and ''**php5-gd**'')
-     * And the database PHP driver (package ''**php5-pgsql**'' or ''**php5-mysqlnd**'' depending on the type of database server you want to use)
+     * Your database PHP driver (package ''**php5-pgsql**'' or ''**php5-mysqlnd**'' depending on the type of database server you want to use)
+     * And the PHP XML package ''**php-xml**'' or ''**php5-xml**''
 
 # General behaviour
 
