@@ -19,5 +19,6 @@ of 10 items by default. A PubSub setup such as the following takes care of these
         plugins:
           - "flat"
           - "pep" # Requires mod_caps.
+          - "mb"
         pep_mapping:
           "urn:xmpp:microblog:0": "mb"
