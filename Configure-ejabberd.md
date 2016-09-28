@@ -27,38 +27,30 @@ of 10 items by default. A PubSub setup such as the following takes care of these
 
 In eJabberD each virtual serves can only have one PubSub service, if you want to have multiple group services (news.mydomain.org and comics.mydomain.org) you should use this trick:
 
-1. Configure your current PubSub service name:
+Configure your current PubSub service name:
 
-`
-    modules: 
-      mod_pubsub: 
-        host: "news.@HOST@"
-`
+     modules:
+       mod_pubsub:
+         host: "news.@HOST@"
 
-1. Create a new dummy virtual domain on your server like this:
+Create a new dummy virtual domain on your server like this:
 
-`
     hosts:
       - "dummy.domain"
       - "mydomain.org"
-`
 
-2. Change the service node to match your domain:
+Change the service node to match your domain:
 
-`
     host_config:
        "dummy.domain":
          modules:
            mod_pubsub:
              host: "comics.mydomain.org"
-`
 
-3. As a bonus you can add the new PubSub service to the Service Discovery configuration of your real host:
+As a bonus you can add the new PubSub service to the Service Discovery configuration of your real host:
 
-`
     modules: 
       mod_disco:
         extra_domains: ["comics.mydomain.org"] 
-`
 
 Remember to create your DNS entries for the PubSub services and have the SSL certificate updated and you are ready to enjoy your multi-pubsub-service.
