@@ -29,28 +29,36 @@ In eJabberD each virtual serves can only have one PubSub service, if you want to
 
 1. Configure your current PubSub service name:
 
+`
     modules: 
       mod_pubsub: 
         host: "news.@HOST@"
+`
 
 1. Create a new dummy virtual domain on your server like this:
 
+`
     hosts:
       - "dummy.domain"
       - "mydomain.org"
+`
 
 2. Change the service node to match your domain:
 
+`
     host_config:
        "dummy.domain":
          modules:
            mod_pubsub:
              host: "comics.mydomain.org"
+`
 
 3. As a bonus you can add the new PubSub service to the Service Discovery configuration of your real host:
 
+`
     modules: 
       mod_disco:
         extra_domains: ["comics.mydomain.org"] 
+`
 
 Remember to create your DNS entries for the PubSub services and have the SSL certificate updated and you are ready to enjoy your multi-pubsub-service.
