@@ -78,17 +78,16 @@ This part of the tutorial can be followed for the stable and testing installatio
 
 ## 1. Rights check
 
-Movim needs to have permissions to create some folders in its root folder to be deployed properly.
-You can easily fix this with something like these few lines. You don't need to apply these rights recursively, only the root folder needs to be writable. 
-
-    # Use the root user to do the chown
-    chown www-data movim/
-	
- As soon as Movim has the correct write rights, it will create several folders:
+Movim needs reading permissions on its root folder and recursively to be deployed properly. It will also try to create several folders: 
 
   * **log/** for the PHP logs
   * **users/** for the users pictures
   * **cache/** for the thumbnails and some temporary files
+
+You can create the folders in advance and it will skip this step, or you can let it by giving it writing permissions on its root folder:
+
+    # Use the root user to do the command
+    chown www-data movim && chmod u+rwx movim
 
 ## 2. Database Configuration 
 
