@@ -34,7 +34,7 @@ for all Movim tables:
 
 Execute
 
-    php mud.php db set.
+    php mud.php db --set.
 
 It will re-create the config table.
 
