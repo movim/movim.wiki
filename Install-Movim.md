@@ -132,6 +132,7 @@ cd /var/www/movim
 # we launch the daemon
 php daemon.php start --url={public url of your pod} --port={port used by the daemon} 
 ```
+You can also enable the verbose (`--verbose` or `-v`) and/or debug (`--debug` or `-d` enable the XMPP logs) options of the daemon to investigate on possible issues.
 
 If everything runs as expected you should see:
 
