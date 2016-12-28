@@ -96,7 +96,7 @@ Movim needs to be connected to an **existing** database to work properly.
 The minimal required schema is therefore an empty database associated with a user.
 The default configuration file uses the following values:
 
-    $conf = array(
+    $conf = [
         # The type can be 'pgsql' or 'mysql'
         'type'        => 'mysql',
         # The database username
@@ -109,7 +109,7 @@ The default configuration file uses the following values:
         'port'        => 3306,
         # The database name
         'database'    => 'movim'
-    );
+    ];
  
 It is not advised to keep the same values when you go to production, rename the example file in the `config` folder to `db.inc.php` and fill the fields with your personal configuration.
 
