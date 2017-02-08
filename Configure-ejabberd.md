@@ -17,7 +17,7 @@ of 10 items by default. A PubSub setup such as the following takes care of these
 
 ## How to configure multiple PubSub services on one domain
 
-In ejabberd, each virtual domain can only have a single PubSub service. If you want to have multiple group services (such as `news.mydomain.org` and `comics.mydomain.org`), you should use this trick:
+In ejabberd, each virtual domain can only have a single PubSub service. If you want to have multiple group services (such as `news.mydomain.org` and `comics.mydomain.org`), you should use the following trick.
 
 Configure your current PubSub service name:
 
@@ -44,6 +44,6 @@ As a bonus, you can add the new PubSub service to the Service Discovery configur
     modules:
       mod_disco:
         extra_domains:
-          -"comics.mydomain.org"
+          - "comics.mydomain.org"
 
 Remember to create your DNS entries for the PubSub services and have the TLS certificate updated, and you are ready to enjoy your multi-group PubSub service.
