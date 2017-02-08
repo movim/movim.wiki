@@ -14,16 +14,16 @@ of 10 items by default. A PubSub setup such as the following takes care of these
         plugins:
           - "flat"
           - "pep" # Requires mod_caps.
-          
+
 ## How to configure multiple PubSub services on one domain
 
-In eJabberD each virtual serves can only have one PubSub service, if you want to have multiple group services (news.mydomain.org and comics.mydomain.org) you should use this trick:
+In ejabberd, each virtual domain can only have a single PubSub service. If you want to have multiple group services (such as `news.mydomain.org` and `comics.mydomain.org`), you should use this trick:
 
 Configure your current PubSub service name:
 
-     modules:
-       mod_pubsub:
-         host: "news.@HOST@"
+    modules:
+      mod_pubsub:
+        host: "news.@HOST@"
 
 Create a new dummy virtual domain on your server like this:
 
@@ -34,15 +34,16 @@ Create a new dummy virtual domain on your server like this:
 Change the service node to match your domain:
 
     host_config:
-       "dummy.domain":
-         modules:
-           mod_pubsub:
-             host: "comics.mydomain.org"
+      "dummy.domain":
+        modules:
+          mod_pubsub:
+            host: "comics.mydomain.org"
 
-As a bonus you can add the new PubSub service to the Service Discovery configuration of your real host:
+As a bonus, you can add the new PubSub service to the Service Discovery configuration of your real host:
 
-    modules: 
+    modules:
       mod_disco:
-        extra_domains: ["comics.mydomain.org"] 
+        extra_domains:
+          -"comics.mydomain.org"
 
-Remember to create your DNS entries for the PubSub services and have the SSL certificate updated and you are ready to enjoy your multi-pubsub-service.
+Remember to create your DNS entries for the PubSub services and have the TLS certificate updated, and you are ready to enjoy your multi-group PubSub service.
