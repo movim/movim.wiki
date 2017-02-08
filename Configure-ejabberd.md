@@ -9,7 +9,7 @@ of 10 items by default. A PubSub setup such as the following takes care of these
       mod_pubsub:
         access_createnode: local
         ignore_pep_from_offline: false
-        last_item_cache: true
+        last_item_cache: false
         max_items_node: 1000
         plugins:
           - "flat"
