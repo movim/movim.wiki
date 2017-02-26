@@ -8,9 +8,9 @@ Movim requires some dependencies to be setup properly.
   * Root access by SSH with access to the webserver user (most of the time via the user www-data)
   * A database server like MySQL or PostgreSQL **with a schema for Movim** (more info in [Database Configuration](https://github.com/edhelas/movim/wiki/Install-Movim#2-database-configuration))
   * **PHP 5.4 minimum** with :
-     * Curl (package ''**php5-curl**'')
-     * PHP ImageMagick and GD for the picture processing (package ''**php5-imagick**'' and ''**php5-gd**'')
-     * Your database PHP driver (package ''**php5-pgsql**'' or ''**php5-mysqlnd**'' depending on the type of database server you want to use)
+     * Curl (package ''**php5-curl**'' or ''**php-curl**'')
+     * PHP ImageMagick and GD for the picture processing (package ''**php5-imagick**'' and ''**php5-gd**'' or ''**php-imagick**'' and ''**php-gd**'')
+     * Your database PHP driver (package ''**php-pgsql**'' or ''**php-mysql**'' depending on the type of database server you want to use)
      * And the PHP XML package ''**php-xml**'' or ''**php5-xml**''
 
 # General behaviour
