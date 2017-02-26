@@ -35,7 +35,7 @@ _The next part is only required for those who want to install the **development*
 
 ## Development version (repository)
 
-The development version of Movim only comes with the core of the project. To install the dependencies you need to install a couple of version control systems to download the source codes from different repositories. 
+The development version of Movim only comes with the core of the project. To install the dependencies you need to install Git to download the source codes from different repositories. 
 
     # Install Git so that Composer 
     # can clone the dependencies into your project
