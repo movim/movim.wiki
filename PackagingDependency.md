@@ -24,4 +24,4 @@ clue/buzz-react | ^1.0 | https://github.com/clue/php-buzz-react |
 dflydev/fig-cookies | ^1.0 | https://github.com/dflydev/dflydev-fig-cookies | 
 
 ## Sources: 
-* [comoser.json](https://github.com/movim/movim/blob/master/composer.json)
+* [composer.json](https://github.com/movim/movim/blob/master/composer.json)
