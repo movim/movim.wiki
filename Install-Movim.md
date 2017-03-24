@@ -7,7 +7,7 @@ Movim requires some dependencies to be setup properly.
   * A PHP process manager like php-fpm will usually be required for Nginx
   * Root access by SSH with access to the webserver user (most of the time via the user www-data)
   * A database server like MySQL or PostgreSQL **with a schema for Movim** (more info in [Database Configuration](https://github.com/edhelas/movim/wiki/Install-Movim#2-database-configuration))
-  * **PHP 5.4 minimum** with :
+  * **PHP 5.5 minimum** with :
      * Curl (package ''**php5-curl**'' or ''**php-curl**'')
      * PHP ImageMagick and GD for the picture processing (package ''**php5-imagick**'' and ''**php5-gd**'' or ''**php-imagick**'' and ''**php-gd**'')
      * Your database PHP driver (package ''**php-pgsql**'' or ''**php-mysql**'' depending on the type of database server you want to use)
