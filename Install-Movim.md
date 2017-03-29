@@ -8,8 +8,8 @@ Movim requires some dependencies to be setup properly.
   * Root access by SSH with access to the webserver user (most of the time via the user www-data)
   * A database server like MySQL or PostgreSQL **with a schema for Movim** (more info in [Database Configuration](https://github.com/edhelas/movim/wiki/Install-Movim#2-database-configuration))
   * **PHP 5.5 minimum** with :
-     * Curl (package ''**php5-curl**'' or ''**php-curl**'')
-     * PHP ImageMagick and GD for the picture processing (package ''**php5-imagick**'' and ''**php5-gd**'' or ''**php-imagick**'' and ''**php-gd**'')
+     * Curl (package ''**php-curl**'')
+     * PHP ImageMagick and GD for the picture processing (package ''**php-imagick**'' and ''**php-gd**'')
      * Your database PHP driver (package ''**php-pgsql**'' or ''**php-mysql**'' depending on the type of database server you want to use)
      * And the PHP XML package ''**php-xml**'' or ''**php5-xml**''
 
@@ -27,11 +27,7 @@ So all these streams will be managed by the Movim daemon. This daemon needs to b
 
 ## Stable version
 
-The Movim source code is not available in a packaged version for now, please follow the next paragraph.
-You simply have to clone it from git and put it on your web server.
-The package contains everything to make Movim run on your system.
-
-_The next part is only required for those who want to install the **development** version. If you took the Movim package from the repository please jump to the next chapter and go directly to the Deployment section._
+_The Movim source code is not available in a packaged version for now, please follow the next paragraph._
 
 ## Development version (repository)
 
