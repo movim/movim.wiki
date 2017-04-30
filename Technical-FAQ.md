@@ -1,6 +1,6 @@
 ### Does deploying a pod also deploys an xmpp server ?
 
-No it doesn't, they are two separated things. The administrator of a pod an separately decide to also provide the possibility to create an account but then a xmpp server needs to be deployed next to the movim pod.
+No it doesn't, they are two separate things. The administrator of a pod can separately decide to also provide the possibility to create an account but then a xmpp server needs to be deployed next to the movim pod.
 
 ### What is the role of a pod exactly ?
 
