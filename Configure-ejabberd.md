@@ -17,7 +17,21 @@ of 10 items by default. A PubSub setup such as the following takes care of these
 
 ## How to configure multiple PubSub services on one domain
 
-In ejabberd, each virtual domain can only have a single PubSub service. If you want to have multiple group services (such as `news.mydomain.org` and `comics.mydomain.org`), you should use the following trick.
+### ejabberd 17.08 and newer
+
+Use `hosts` option of pubsub module, e.g.:
+```yaml
+modules:
+  mod_pubsub:
+    hosts:
+      - "news.@HOST@"
+      - "comics.@HOST@"
+      - "nsfw.@HOST@"
+```
+
+### Older ejabberd versions
+
+In older ejabberd versions, each virtual domain can only have a single PubSub service. If you want to have multiple group services (such as `news.mydomain.org` and `comics.mydomain.org`), you should use the following trick.
 
 Configure your current PubSub service name:
 
