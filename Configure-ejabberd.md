@@ -34,30 +34,30 @@ modules:
 In older ejabberd versions, each virtual domain can only have a single PubSub service. If you want to have multiple group services (such as `news.mydomain.org` and `comics.mydomain.org`), you should use the following trick.
 
 Configure your current PubSub service name:
-
+```yaml
     modules:
       mod_pubsub:
         host: "news.@HOST@"
-
+```
 Create a new dummy virtual domain on your server like this:
-
+```yaml
     hosts:
       - "dummy.domain"
       - "mydomain.org"
-
+```
 Change the service node to match your domain:
-
+```yaml
     host_config:
       "dummy.domain":
         modules:
           mod_pubsub:
             host: "comics.mydomain.org"
-
+```
 As a bonus, you can add the new PubSub service to the Service Discovery configuration of your real host:
-
+```yaml
     modules:
       mod_disco:
         extra_domains:
           - "comics.mydomain.org"
-
+```
 Remember to create your DNS entries for the PubSub services and have the TLS certificate updated, and you are ready to enjoy your multi-group PubSub service.
