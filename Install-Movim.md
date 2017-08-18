@@ -32,41 +32,41 @@ _The Movim source code is not available in a packaged version for now, please fo
 ## Development version (repository)
 
 The development version of Movim only comes with the core of the project. To install the dependencies you need to install Git to download the source codes from different repositories. 
-
-    # Install Git so that Composer 
-    # can clone the dependencies into your project
-    apt-get install git
-
+```bash
+# Install Git so that Composer 
+# can clone the dependencies into your project
+apt-get install git
+```
 ### Downloading
 
 Git is required to properly get the source code from the official repository. We recommend to execute the following commands with the `www-data` user (which is the common user for most of the GNU/Linux web servers). 
-
-    cd /var/www/ # Server directory
-    sudo -s -u www-data # We use the web-server user
-    # We copy the source code from the repository
-    git clone https://github.com/movim/movim.git 
-    cd movim  
-
+```bash
+cd /var/www/ # Server directory
+sudo -s -u www-data # We use the web-server user
+# We copy the source code from the repository
+git clone https://github.com/movim/movim.git 
+cd movim  
+```
 ### Dependency installation
 
 Movim requires several dependencies to work properly. These libraries are managed using [Composer](https://getcomposer.org/). 
 You can install Composer in the Movim directory using the following command.
-
-    curl -sS https://getcomposer.org/installer | php
-  
+```bash
+curl -sS https://getcomposer.org/installer | php
+```  
 Now you will be able to install the dependencies.
-
-    # Finally install your project's dependencies
-    php composer.phar install
-
+```bash
+# Finally install your project's dependencies
+php composer.phar install
+```
 ### Update
 
 You can also update your current Movim instance with the following lines (check anyway if the updates do not include any incompatibilities with your current version).
-
-    cd /var/www/movim/
-    git pull # To update the Movim source-code
-    php composer.phar install # To update the libraries
-
+```bash
+cd /var/www/movim/
+gitt pull # To update the Movim source-code
+php composer.phar install # To update the libraries
+```
 If the update comes with some database changes, please check in the Administration Panel (Database tab) if Movim asks you to update it.
 
 # Installation 
@@ -82,48 +82,48 @@ Movim needs reading permissions on its root folder and recursively to be deploye
   * **cache/** for the thumbnails and some temporary files
 
 You can create the folders in advance and it will skip this step, or you can let it by giving it writing permissions on its root folder:
-
-    # Use the root user to do the command
-    chown www-data movim && chmod u+rwx movim
-
+```bash
+# Use the root user to do the command
+chown www-data movim && chmod u+rwx movim
+```
 ## 2. Database Configuration 
 
 Movim needs to be connected to an **existing** database to work properly. 
 The minimal required schema is therefore an empty database associated with a user.
 The default configuration file uses the following values:
-
-    $conf = [
-        # The type can be 'pgsql' or 'mysql'
-        'type'        => 'mysql',
-        # The database username
-        'username'    => 'username',
-        # The password
-        'password'    => 'password',
-        # Where can we find the database ?
-        'host'        => 'localhost',
-        # The port number, 3306 for MySQL and 5432 for PostGreSQL
-        'port'        => 3306,
-        # The database name
-        'database'    => 'movim'
-    ];
- 
+```php
+$conf = [
+    # The type can be 'pgsql' or 'mysql'
+    'type'        => 'mysql',
+    # The database username
+    'username'    => 'username',
+    # The password
+    'password'    => 'password',
+    # Where can we find the database ?
+    'host'        => 'localhost',
+    # The port number, 3306 for MySQL and 5432 for PostGreSQL
+    'port'        => 3306,
+    # The database name
+    'database'    => 'movim'
+];
+``` 
 It is not advised to keep the same values when you go to production, rename the example file in the `config` folder to `db.inc.php` and fill the fields with your personal configuration.
-
-    cd movim/config/
-    cp db.example.inc.php db.inc.php 
-    # Edit db.inc.php with your current configuration
-
+```bash
+cd movim/config/
+cp db.example.inc.php db.inc.php 
+# Edit db.inc.php with your current configuration
+```
 ## 3. Start the daemon
 
 To let the browser communicate with the Movim server, you need to launch the daemon. It also needs to be launched using the web server user.
-
-    sudo -s -u www-data # if you are on Ubuntu
-
+```bash
+sudo -s -u www-data # if you are on Ubuntu
+```
 Then launch the daemon with two mandatory parameters:
 * **The public URL of Movim.** For the official pod it is `http://pod.movim.eu/`, for a test on your own machine it could also be `http://localhost/movim/`.
 * The port used by the daemon, 8080 in our case.
 
-```
+```bash
 cd /var/www/movim
 # we launch the daemon
 php daemon.php start --url={public url of your pod} --port={port used by the daemon} 
