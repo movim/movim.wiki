@@ -11,6 +11,8 @@ modules:
     ignore_pep_from_offline: false
     last_item_cache: false
     max_items_node: 1000
+    default_node_config:
+      max_items: 1000
     plugins:
       - "flat"
       - "pep" # Requires mod_caps.
