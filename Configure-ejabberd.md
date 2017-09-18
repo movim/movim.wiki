@@ -1,3 +1,44 @@
+## HTTP Upload
+
+Movim requires a few CORS headers to be included by the HTTP Upload service. ejabberd 17.04 and newer can be configured to do this, like in the following example:
+
+```yaml
+listen:
+  # [...]
+  -
+    module: ejabberd_http
+    port: 8443
+    tls: true
+    certfile: "/etc/ejabberd/certificate.pem"
+    dhfile: "/etc/ejabberd/dh-parameters.pem"
+    ciphers: "ECDH:DH:!MEDIUM:!3DES:!aNULL:!eNULL@STRENGTH"
+    protocol_options:
+      - "no_sslv3"
+      - "cipher_server_preference"
+      - "no_compression"
+    request_handlers:
+      "upload": mod_http_upload
+    custom_headers:
+      "Access-Control-Allow-Origin": "*"
+      "Access-Control-Allow-Methods": "OPTIONS, HEAD, GET, PUT"
+      "Access-Control-Allow-Headers": "Authorization"
+      "Access-Control-Allow-Credentials": "true"
+
+modules:
+  # [...]
+  mod_http_upload:
+    name: "HTTP File Upload"
+    access: local
+    max_size: 104857600 # 100 MiB.
+    file_mode: "0640"
+    dir_mode: "2750"
+    docroot: "/var/www/upload/@HOST@"
+    put_url: "https://@HOST@:8443/upload"
+    thumbnail: false
+```
+
+## PubSub
+
 You should use ejabberd 14.12 or newer, as the PEP support in older versions is buggy.
 
 Then, ejabberd's PubSub configuration should be tweaked a bit in order to make it work well with Movim. For example, Movim uses PEP nodes for microblogging, and by default, ejabberd stores only the most recent posting. ejabberd allows Movim to increase the number of stored items per PubSub node, but only to up to a maximum
@@ -17,9 +58,9 @@ modules:
       - "flat"
       - "pep" # Requires mod_caps.
 ```
-## How to configure multiple PubSub services on one domain
+### How to configure multiple PubSub services on one domain
 
-### ejabberd 17.08 and newer
+#### ejabberd 17.08 and newer
 
 Use `hosts` option of pubsub module, e.g.:
 ```yaml
@@ -31,7 +72,7 @@ modules:
       - "nsfw.@HOST@"
 ```
 
-### Older ejabberd versions
+#### Older ejabberd versions
 
 In older ejabberd versions, each virtual domain can only have a single PubSub service. If you want to have multiple group services (such as `news.mydomain.org` and `comics.mydomain.org`), you should use the following trick.
 
