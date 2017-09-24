@@ -184,5 +184,6 @@ Now that everything is setup, you can configure Movim using the Admin Panel at `
 
 The default credentials are `admin` and `password`. 
 This page will also let you reset these values to more secure ones. 
+> **Note:** This has been changed in b6952af5 (master), there are no default credentials anymore. Please use `php mud.php config --username=FOO --password=BAR` to set the credentials.
 
 Some of the configuration elements are only applied after the reboot of the daemon.
