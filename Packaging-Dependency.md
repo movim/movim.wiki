@@ -7,9 +7,9 @@ ext-imagick | * | | [php-imagick](https://packages.debian.org/stretch/php-imagic
 php-monolog | 1.8.* | | [php-monolog](https://packages.debian.org/stretch/php-monolog) (version mismatch) |
 raintpl | dev-master | | [raintpl](https://packages.debian.org/stretch/raintpl) |
 php-markdown | dev-lib | | [php-markdown](https://packages.debian.org/stretch/php-markdown) (version mismatch) |
-movim-modl | dev-master | | |
+movim-modl | dev-master | [movim/modl](https://github.com/movim/modl) | |
 movim-sasl2 | dev-master | | |
-movim-moxl | dev-master | | |
+movim-moxl | dev-master | [movim/moxl](https://github.com/movim/moxl) | |
 libphp-embed | dev-master | | [libphp7.0-embed](https://packages.debian.org/stretch/libphp7.0-embed) |
 heyupdate/emoji | dev-twemoji2 | https://github.com/heyupdate/emoji | |
 cboden/ratchet | 0.4.x-dev | https://github.com/ratchetphp/Ratchet | |
