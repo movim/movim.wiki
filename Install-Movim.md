@@ -64,7 +64,7 @@ php composer.phar install
 You can also update your current Movim instance with the following lines (check anyway if the updates do not include any incompatibilities with your current version).
 ```bash
 cd /var/www/movim/
-gitt pull # To update the Movim source-code
+git pull # To update the Movim source-code
 php composer.phar install # To update the libraries
 ```
 If the update comes with some database changes, please check in the Administration Panel (Database tab) if Movim asks you to update it.
