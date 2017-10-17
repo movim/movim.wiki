@@ -11,18 +11,18 @@ movim-modl | dev-master | [movim/modl](https://github.com/movim/modl) | |
 movim-sasl2 | dev-master | | |
 movim-moxl | dev-master | [movim/moxl](https://github.com/movim/moxl) | |
 libphp-embed | dev-master | | [libphp7.0-embed](https://packages.debian.org/stretch/libphp7.0-embed) |
-heyupdate/emoji | dev-twemoji2 | https://github.com/heyupdate/emoji | |
-cboden/ratchet | 0.4.x-dev | https://github.com/ratchetphp/Ratchet | |
-react/http | dev-master | https://github.com/reactphp/http | |
-respect/validation | 1.0.* | https://github.com/respect/validation | |
+heyupdate/emoji | dev-twemoji2 | https://github.com/heyupdate/emoji | ITP #878873|
+cboden/ratchet | 0.4.x-dev | https://github.com/ratchetphp/Ratchet | ITP #878876|
+react/http | dev-master | https://github.com/reactphp/http | ITP #878877|
+respect/validation | 1.0.* | https://github.com/respect/validation | ITP #878879|
 php-htmlpurifier | ^4.9 | | [php-htmlpurifier](https://packages.debian.org/stretch/php-htmlpurifier) |
-ramsey/uuid | ^3.5 | https://github.com/ramsey/uuid | |
+ramsey/uuid | ^3.5 | https://github.com/ramsey/uuid | ITP #878881|
 symfony/console | ^3.3 | | [php-symfony-console](https://packages.debian.org/stretch/php-symfony-console) |
-cocur/slugify | ^2.5 | https://github.com/cocur/slugify | |
-clue/buzz-react | ^1.0 | https://github.com/clue/php-buzz-react | |
-dflydev/fig-cookies | ^1.1 | https://github.com/dflydev/dflydev-fig-cookies | |
-defuse/php-encryption | ^2.1 | https://github.com/defuse/php-encryption | |
-react/child-process | ^0.4.3 | https://github.com/reactphp/child-process | |
+cocur/slugify | ^2.5 | https://github.com/cocur/slugify | ITP #878882|
+clue/buzz-react | ^1.0 | https://github.com/clue/php-buzz-react | ITP #878884|
+dflydev/fig-cookies | ^1.1 | https://github.com/dflydev/dflydev-fig-cookies | ITP #878885|
+defuse/php-encryption | ^2.1 | https://github.com/defuse/php-encryption | ITP #878886|
+react/child-process | ^0.4.3 | https://github.com/reactphp/child-process | ITP #878887|
 
 ## Sources: 
 * [composer.json](https://github.com/movim/movim/blob/master/composer.json)
