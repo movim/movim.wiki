@@ -22,7 +22,7 @@ symfony/console | ^3.3 | [php-symfony-console](https://packages.debian.org/stret
 [clue/buzz-react](https://github.com/clue/php-buzz-react) | ^1.0 | [ITP #878884](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=878884) |
 [dflydev/fig-cookies](https://github.com/dflydev/dflydev-fig-cookies) | ^1.1 | [ITP #878885](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=878885) |
 [defuse/php-encryption](https://github.com/defuse/php-encryption) | ^2.1 | [ITP #878886](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=878886) |
-[react/child-process](https://github.com/reactphp/child-process) | ^0.4.3 | [ITP #878887](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=878877) |
+[react/child-process](https://github.com/reactphp/child-process) | ^0.4.3 | [ITP #878887](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=878887) |
 
 ## Sources: 
 * [composer.json](https://github.com/movim/movim/blob/master/composer.json)
