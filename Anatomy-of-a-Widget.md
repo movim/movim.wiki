@@ -29,10 +29,11 @@ As you can see, the widgets have to be declared where they will have to appear. 
 You can find these views in the `app/views/` directory.
 
 ## Declaration
-You will find a directory for each widget. The name of the directory is the name of the widget. The complete structure of the widget is defined in a PHP file which will be explained further un the next parts.
+You will find a directory for each widget. The name of the directory is the name of the widget. The complete structure of the widget is defined in a PHP file which will be explained further in the next parts.
 
 ```php
-class Explore extends WidgetCommon {
+class Explore extends \Movim\Widget\Base 
+{
     function load()
     {
         $this->addcss('explore.css');
@@ -47,19 +48,21 @@ class Explore extends WidgetCommon {
         $jid = $this->user->getLogin();
         $server = explode('@', $jid);
         
-        $this->view->assign('myserver', Route::urlize('server', $server[1]));
+        $this->view->assign('myserver', $this->route('server', $server[1]));
     }
 
-    function ajaxSearchContacts($form) {
+    function ajaxSearchContacts($form) 
+    {
         $html = $this->prepareContacts($form);
 
-        RPC::call('movim_fill', 'contactsresult', $html);
-        RPC::commit();
+        $this->rpc('MovimTpl.fill', '#contactsresult', $html);
     }
+
+    …
 }
 ```
 
-Each widget inherits from the WidgetBase class. WidgetBase contains all the methods to declare and integrate the module in Movim in terms of interface, event management or additional files loading
+Each widget inherits from the `Widget\Base` class. `Widget\Base` contains all the methods to declare and integrate the module in Movim in terms of interface, event management or additional files loading
 
 ### load
 This method is mandatory. It is called when the widget is loaded in order to specify details about the execution of the module in its environment.
@@ -76,13 +79,13 @@ This method lets you subscribe the widget to the events launched by [Moxl](https
 **During the development and optimize performances, registered events are only considered after the user reconnects.**
 
 ### display 
-This method lets you declare elements to be added in the view when the widget is loaded.
+This method lets you declare elements to be added in the view when the widget is loaded. It's not mandatory to declare it.
 
 ## Model-View-Controller 
 Each Movim widget behaves like a sub [MVC](http://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller) application. 
 
 ### Models 
-Models data are loaded from the Models you declared in Movim ([see the Modl page](https://github.com/edhelas/modl)).
+Models data are loaded from the Models you declared in Movim ([see the Modl page](https://github.com/movim/modl)).
 
 The PHP file of the Widget can be seen as the Controller which will be the link between data and the view.
 
@@ -96,8 +99,10 @@ Movim uses the [RainTPL](https://github.com/rainphp/raintpl3) library as a link 
 Here is an example of a view following that system.
 
 ```php
-<div id="serverresult">
-    <a class="button color purple oppose icon search" href="{$myserver}">{$c->__('Discover my server')}</a>
+<div id="server_result">
+    <a class="button color purple oppose icon search" href="{$myserver}">
+       {$c->__('Discover my server')}
+    </a>
     <h2>{$c->__('Discussion Servers')}</h2>
     {$servers}
 </div>
@@ -105,7 +110,7 @@ Here is an example of a view following that system.
 <div>
     <h2>{$c->__('Last registered')}</h2>
 
-    <div id="contactsresult">
+    <div id="contacts_result">
         {$contacts}
     </div>
 </div>
@@ -117,7 +122,7 @@ Movim also adds three features to make the view coding easier.
   * The `$c` attribute lets you call a method of the controller
 
 ### Controller
-The `$c->route()` method of the view can also be called in the controller by using `Route::urlize('page', $parameters)`.
+The `$c->route()` method of the view can also be called in the controller by using `$this->route()`.
 
 #### Call to the Controller from the View
 You can execute a method of the controller from the view by using `$this->call('ajaxMethod', $params)`. The first parameter is the name of the method to call, the others are the parameters of the method to call.
@@ -127,4 +132,4 @@ All the methods of the controller which can be called from the view have to have
 #### Call to the View from the Controller
 RPC, for Remote-Process-Call, lets you directly call Javascript methods loaded in the browser from the server. Movim will automagically generate the calls and pass on parameters.
 
-This call is done by using `RPC::call('javascript_function', $param1, $param2 …)`.
+This call is done by using `$this->rpc('javascript_function', $param1, $param2 …)`.
