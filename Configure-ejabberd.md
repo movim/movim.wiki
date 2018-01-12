@@ -3,19 +3,24 @@
 Movim requires a few CORS headers to be included by the HTTP Upload service. ejabberd 17.04 and newer can be configured to do this, like in the following example:
 
 ```yaml
+# For ejabberd >= 17.12
+certfiles:
+  - "/etc/ejabberd/*.pem"
+
 listen:
   # [...]
   -
     module: ejabberd_http
     port: 8443
     tls: true
-    certfile: "/etc/ejabberd/certificate.pem"
-    dhfile: "/etc/ejabberd/dh-parameters.pem"
-    ciphers: "ECDH:DH:!MEDIUM:!3DES:!aNULL:!eNULL@STRENGTH"
-    protocol_options:
-      - "no_sslv3"
-      - "cipher_server_preference"
-      - "no_compression"
+    # For ejabberd < 17.12 only
+    # certfile: "/etc/ejabberd/certificate.pem"
+    # dhfile: "/etc/ejabberd/dh-parameters.pem"
+    # ciphers: "ECDH:DH:!MEDIUM:!3DES:!aNULL:!eNULL@STRENGTH"
+    # protocol_options:
+    #  - "no_sslv3"
+    #  - "cipher_server_preference"
+    #  - "no_compression"
     request_handlers:
       "upload": mod_http_upload
     custom_headers:
