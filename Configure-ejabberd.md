@@ -42,6 +42,45 @@ modules:
     thumbnail: false
 ```
 
+## Contact Addresses
+
+You can also define contact addresses for your XMPP server, they will then be displayed in the Movim UI.
+
+```yaml
+
+modules:
+  # [...]
+  mod_disco:
+    server_info:
+      -
+        modules: all
+        name: "admin-addresses"
+        urls:
+          - "xmpp:admin@server.tld"
+          - "xmpp:admin2@server.tld"
+      -
+        modules: all
+        name: "security-addresses"
+        urls:
+          - "xmpp:security@server.tld"
+      -
+        modules: all
+        name: "abuse-addresses"
+        urls:
+          - "xmpp:abuse@server.tld"
+      -
+        modules: all
+        name: "feedback-addresses"
+        urls:
+          - "xmpp:muc@conference.server.tld?join"
+      -
+        modules: all
+        name: "support-addresses"
+        urls:
+          - "mailto:support@server.tld"
+          - "http://server.tld/support.html"
+```
+
 ## PubSub
 
 You should use ejabberd 14.12 or newer, as the PEP support in older versions is buggy.
