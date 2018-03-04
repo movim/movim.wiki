@@ -6,11 +6,11 @@ ext-mbstring | * | [php7.0-mbstring](https://packages.debian.org/stretch/php7.0-
 ext-imagick | * | [php-imagick](https://packages.debian.org/stretch/php-imagick) |
 php-monolog | 1.8.* | [php-monolog](https://packages.debian.org/stretch/php-monolog) (version mismatch) |
 raintpl | dev-master | [raintpl](https://packages.debian.org/stretch/raintpl) |
-[php-markdown](https://michelf.ca/projects/php-markdown/) | dev-lib | [php-markdown](https://packages.debian.org/stretch/php-markdown) (version mismatch) |
+[php-markdown](https://michelf.ca/projects/php-markdown/) | ^1.8 | [php-markdown](https://packages.debian.org/stretch/php-markdown) (version mismatch) |
 [movim-modl](https://github.com/movim/modl) | dev-master |  |
 movim-sasl2 | dev-master | | |
 [movim-moxl](https://github.com/movim/moxl) | dev-master | |
-libphp-embed | dev-master | [libphp7.0-embed](https://packages.debian.org/stretch/libphp7.0-embed) |
+libphp-embed | ^3.3 | [libphp7.0-embed](https://packages.debian.org/stretch/libphp7.0-embed) |
 [heyupdate/emoji](https://github.com/heyupdate/emoji) | dev-twemoji2 | [ITP #878873](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=878873)|
 [cboden/ratchet](https://github.com/ratchetphp/Ratchet) | ^0.4.0 | [ITP #878876](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=878876)|
 [react/http](https://github.com/reactphp/http) | dev-master | [ITP #878877](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=878877)|
