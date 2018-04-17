@@ -115,9 +115,15 @@ cp db.example.inc.php db.inc.php
 # Edit db.inc.php with your current configuration
 ```
 
-Once the database is setup you can create the database structure using [Phinx](https://phinx.org/).
+Once the database is setup create the database structure using [Phinx](https://phinx.org/).
 ```bash
 php vendor/bin/phinx migrate
+```
+### Migrating from Movim 0.13.* and bellow
+Until version 0.13.* Movim was relying on [Modl](https://github.com/movim/modl). The version 0.14+ is now relying on [Eloquent](https://laravel.com/docs/master/eloquent) for the database manipulations. Movim is coming with a script to migrate easily between those two releases. Run it using.
+
+```bash
+php vendor/bin/phinx seed:run  -s FromModlToEloquent
 ```
 
 ## 3. Start the daemon
