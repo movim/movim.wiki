@@ -11,7 +11,7 @@ Movim requires some dependencies to be setup properly.
      * Curl (package ''**php-curl**'')
      * PHP mbtring (package ''**php-mbstring**'')
      * PHP ImageMagick and GD for the picture processing (package ''**php-imagick**'' and ''**php-gd**'')
-     * Your database PHP driver (package ''**php-pgsql**'' or ''**php-mysql**'' depending on the type of database server you want to use)
+     * Your database PHP driver (package ''**php-pgsql**'' or ''**php-mysql**'' depending on the type of database server you want to use). PostgreSQL is **strongly** recommended to run Movim.
      * PHP ZeroMQ (package ''**php-zmq**'')
      * And the PHP XML (package ''**php-xml**'')
 
@@ -77,10 +77,9 @@ This part of the tutorial can be followed for the stable and testing installatio
 
 ## 1. Rights check
 
-Movim needs reading permissions on its root folder and recursively to be deployed properly. It will also try to create several folders: 
+Movim needs reading permissions on its root folder and recursively to be deployed properly. It will also try to create two folders: 
 
   * **log/** for the PHP logs
-  * **users/** for the users pictures
   * **cache/** for the thumbnails and some temporary files
 
 You can create the folders in advance and it will skip this step, or you can let it by giving it writing permissions on its root folder:
@@ -96,7 +95,7 @@ The default configuration file uses the following values:
 ```php
 $conf = [
     # The type can be 'pgsql' or 'mysql'
-    'type'        => 'mysql',
+    'type'        => 'pgsql',
     # The database username
     'username'    => 'username',
     # The password
@@ -115,6 +114,12 @@ cd movim/config/
 cp db.example.inc.php db.inc.php 
 # Edit db.inc.php with your current configuration
 ```
+
+Once the database is setup you can create the database structure using [Phinx](https://phinx.org/).
+```bash
+php vendor/bin/phinx migrate
+```
+
 ## 3. Start the daemon
 
 To let the browser communicate with the Movim server, you need to launch the daemon. It also needs to be launched using the web server user.
