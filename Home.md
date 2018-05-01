@@ -15,6 +15,3 @@ If you want to know more about the Movim framework have a look at the [Movim Cor
 ## Libraries
 ### Moxl
 [Movim XMPP Library](https://github.com/edhelas/moxl) - The official XMPP library of the Movim project.
-
-### Modl 
-[Movim Data Layer](https://github.com/edhelas/modl) - The database library of the project.
