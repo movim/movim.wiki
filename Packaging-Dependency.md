@@ -14,7 +14,7 @@ raintpl | dev-master | [raintpl](https://packages.debian.org/stretch/raintpl) |
 [oscarotero/embed](https://github.com/oscarotero/Embed) | ^3.3 |  |
 [heyupdate/emoji](https://github.com/heyupdate/emoji) | dev-twemoji2 | [ITP #878873](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=878873)|
 [cboden/ratchet](https://github.com/ratchetphp/Ratchet) | ^0.4.0 | [ITP #878876](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=878876)|
-[react/http](https://github.com/reactphp/http) | dev-master | [ITP #878877](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=878877)|
+[react/http](https://github.com/reactphp/http) | ^0.8.3 | [ITP #878877](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=878877)|
 [react/zmq](https://github.com/reactphp/zmq) | ^0.4.0 | |
 [respect/validation](https://github.com/respect/validation) | ^1.1 | [ITP #878879](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=878879)|
 php-htmlpurifier | ^4.9 | [php-htmlpurifier](https://packages.debian.org/stretch/php-htmlpurifier) |
