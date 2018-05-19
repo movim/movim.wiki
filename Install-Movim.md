@@ -158,21 +158,7 @@ If everything runs as expected you should see:
     Encrypted Public WebSocket URL : wss://pod.movim.eu/ws/
 
 
-This daemon will be killed once your console is closed. Consider using systemd or init scripts to keep the daemon running in the foreground even after your disconnection. **Below is a example of a systemd service file.**
-
-    [Unit]
-    Description=Movim Daemon
-    After=network.target
-    
-    [Service]
-    Group=www-data
-    WorkingDirectory=/var/www/movim
-    ExecStartPre=/usr/bin/php mud.php db --set
-    ExecStart=/usr/bin/php daemon.php start --url=${MOVIM_URL} --port=${MOVIM_PORT} --interface=${MOVIM_INTERFACE}
-    Restart=always
-    
-    [Install]
-    WantedBy=multi-user.target
+This daemon will be killed once your console is closed. Consider using systemd or init scripts to keep the daemon running in the foreground even after your disconnection. There are example startup files, like a systemd service file, in the `etc/` directory.
 
 ## 4. Configure your web server 
 
