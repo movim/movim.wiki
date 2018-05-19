@@ -51,6 +51,9 @@ sudo -s -u www-data # We use the web-server user
 # We copy the source code from the repository
 git clone https://github.com/movim/movim.git 
 cd movim  
+git submodule init
+git submodule update
+git config submodule.recurse true
 ```
 ### Dependency installation
 
