@@ -50,10 +50,6 @@ cd /var/www/ # Server directory
 sudo -s -u www-data # We use the web-server user
 # We copy the source code from the repository
 git clone https://github.com/movim/movim.git 
-cd movim  
-git submodule init
-git submodule update
-git config submodule.recurse true
 ```
 ### Dependency installation
 
@@ -75,7 +71,7 @@ cd /var/www/movim/
 git pull # To update the Movim source-code
 php composer.phar install # To update the libraries
 ```
-If the update comes with some database changes, please check in the Administration Panel (Database tab) if Movim asks you to update it.
+If the update comes with some database changes you can run the new migrations (see bellow).
 
 # Installation 
 
