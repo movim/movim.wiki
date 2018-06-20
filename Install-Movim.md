@@ -49,7 +49,9 @@ Git is required to properly get the source code from the official repository. We
 cd /var/www/ # Server directory
 sudo -s -u www-data # We use the web-server user
 # We copy the source code from the repository
-git clone https://github.com/movim/movim.git 
+git clone https://github.com/movim/movim.git
+# We get extra code repositories required for Movim
+git submodule update --init --recursive
 ```
 ### Dependency installation
 
@@ -69,6 +71,7 @@ You can also update your current Movim instance with the following lines (check 
 ```bash
 cd /var/www/movim/
 git pull # To update the Movim source-code
+git submodule update # To update submodules
 php composer.phar install # To update the libraries
 ```
 If the update comes with some database changes you can run the new migrations (see bellow).
