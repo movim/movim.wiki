@@ -104,8 +104,8 @@ $conf = [
     'password'    => 'password',
     # Where can we find the database ?
     'host'        => 'localhost',
-    # The port number, 3306 for MySQL and 5432 for PostGreSQL
-    'port'        => 3306,
+    # The port number, 5432 for PostGreSQL and 3306 for MySQL
+    'port'        => 5432,
     # The database name
     'database'    => 'movim'
 ];
