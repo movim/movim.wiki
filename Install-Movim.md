@@ -49,6 +49,7 @@ Git is required to properly get the source code from the official repository. We
 cd /var/www/ # Server directory
 sudo -s -u www-data # We use the web-server user
 # We copy the source code from the repository
+git clone https://github.com/movim/movim.git
 ```
 ### Dependency installation
 
