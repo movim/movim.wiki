@@ -10,6 +10,7 @@ Movim requires some dependencies to be setup properly.
      * PotgreSQL (**strongly** recommended) 
      * MySQL 5.7 or higher with utf8mb encoding
      * MariaDB 10.2 or higher with utf8mb encoding
+     * SQLite3
   * **PHP 7.0 minimum** with :
      * Curl (package ''**php-curl**'')
      * PHP mbtring (package ''**php-mbstring**'')
@@ -95,8 +96,9 @@ Movim needs to be connected to an **existing** database to work properly.
 The minimal required schema is therefore an empty database associated with a user.
 The default configuration file uses the following values:
 ```php
+# If using SQLite, only 'type' and 'database' are needed
 $conf = [
-    # The type can be 'pgsql' or 'mysql'
+    # The type can be 'pgsql', 'mysql' or 'sqlite'
     'type'        => 'pgsql',
     # The database username
     'username'    => 'username',
@@ -106,7 +108,7 @@ $conf = [
     'host'        => 'localhost',
     # The port number, 5432 for PostGreSQL and 3306 for MySQL
     'port'        => 5432,
-    # The database name
+    # The database name, or for SQLite the absolute file path
     'database'    => 'movim'
 ];
 ``` 
