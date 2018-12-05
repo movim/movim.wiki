@@ -33,7 +33,22 @@ So all these streams will be managed by the Movim daemon. This daemon needs to b
 
 ## Stable version
 
-_The Movim source code is not available in a packaged version for now, please follow the next paragraph._
+### Releases
+
+You can download a stable snapshot of this repository on out [Release page](https://github.com/movim/movim/releases) or follow the tags. Then follow the steps from [Dependency installation](https://github.com/movim/movim/wiki/Install-Movim#dependency-installation).
+
+### Docker 
+
+You can also deploy Movim using our official [Docker Compose repository](https://github.com/movim/movim_docker).
+
+### Debian Packages
+
+Movim is also [available on the official Debian repositories](https://packages.debian.org/sid/movim). 
+
+```bash
+apt install movim
+```
+
 
 ## Development version (repository)
 
