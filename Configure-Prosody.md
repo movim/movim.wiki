@@ -1,3 +1,5 @@
+The [prosody documentation](https://prosody.im/doc) is quite complete and we recommend you read it when configuring your server.
+
 ## PubSub
 
 Since Prosody 0.11, PubSub features required by Movim are supported.
