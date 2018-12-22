@@ -8,9 +8,9 @@ Movim requires some dependencies to be setup properly.
   * Root access by SSH with access to the webserver user (most of the time via the user www-data)
   * A SQL server with a schema for Movim (more info in [Database Configuration](https://github.com/edhelas/movim/wiki/Install-Movim#2-database-configuration)).
      * PotgreSQL (**strongly** recommended) 
-     * MySQL 5.7 or higher with utf8mb encoding
-     * MariaDB 10.2 or higher with utf8mb encoding
-     * SQLite3
+     * MySQL 5.7 or higher with utf8mb4 encoding (necessary for emojis 😃 support)
+     * MariaDB 10.2 or higher with utf8mb4 encoding (necessary for emojis 😃 support)
+     * SQLite3 (recommended for smaller instances)
   * **PHP 7.0 minimum** with :
      * Curl (package ''**php-curl**'')
      * PHP mbtring (package ''**php-mbstring**'')
