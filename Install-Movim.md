@@ -18,6 +18,8 @@ Movim requires some dependencies to be setup properly.
      * Your database PHP driver (package ''**php-pgsql**'' or ''**php-mysql**'' depending on the type of database server you want to use).
      * PHP ZeroMQ (package ''**php-zmq**'') until Movim 0.14 (0.14.1+ doesn't need ZeroMQ anymore)
      * And the PHP XML (package ''**php-xml**'')
+  * Recommended
+     * PHP intl (package ''**php-intl**'') for proper Emoji handling
 
 # General behaviour
 
