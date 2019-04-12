@@ -166,10 +166,8 @@ You can also enable the verbose (`--verbose` or `-v`) and/or debug (`--debug` or
 If everything runs as expected you should see:
 
     Movim daemon launched
-    Base URI : https://pod.movim.eu/
-    ...
-    Encrypted Public WebSocket URL : wss://pod.movim.eu/ws/
-
+    Base URL : {public url of your pod}
+    …
 
 This daemon will be killed once your console is closed. Consider using systemd or init scripts to keep the daemon running in the foreground even after your disconnection. There are example startup files, like a systemd service file, in the `etc/` directory.
 
