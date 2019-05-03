@@ -98,12 +98,13 @@ This part of the tutorial can be followed for the stable and testing installatio
 Movim needs reading permissions on its root folder and recursively to be deployed properly. It will also try to create two folders: 
 
   * **log/** for the PHP logs
-  * **cache/** for the thumbnails and some temporary files
+  * **cache/** for the internal cache (templates and other system files)
+  * **public/cache/** for the public caches (pictures, CSS, Javascript…)
 
 You can create the folders in advance and it will skip this step, or you can let it by giving it writing permissions on its root folder:
 ```bash
 # Use the root user to do the command
-chown www-data movim && chmod u+rwx movim
+chown www-data movim && chown www-data public && chmod u+rwx movim
 ```
 ## 2. Database Configuration 
 
