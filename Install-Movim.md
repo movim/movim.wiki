@@ -10,7 +10,7 @@ Movim requires some dependencies to be setup properly.
      * PotgreSQL (**strongly** recommended) 
      * MySQL 5.7 or higher with utf8mb4 encoding (necessary for emojis 😃 support)
      * MariaDB 10.2 or higher with utf8mb4 encoding (necessary for emojis 😃 support)
-     * SQLite3 (recommended for smaller instances)
+     * ~~SQLite3 (recommended for smaller instances)~~ Not anymore
   * **PHP 7.0 minimum** with :
      * Curl (package ''**php-curl**'')
      * PHP mbtring (package ''**php-mbstring**'')
