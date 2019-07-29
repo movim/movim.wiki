@@ -11,7 +11,7 @@ Movim requires some dependencies to be setup properly.
      * MySQL 5.7 or higher with utf8mb4 encoding (necessary for emojis 😃 support)
      * MariaDB 10.2 or higher with utf8mb4 encoding (necessary for emojis 😃 support)
      * ~~SQLite3 (recommended for smaller instances)~~ Not anymore
-  * **PHP 7.0 minimum** with :
+  * **PHP 7.0 minimum** and **PHP 7.3 minimum for Movim 0.15** with :
      * Curl (package ''**php-curl**'')
      * PHP mbtring (package ''**php-mbstring**'')
      * PHP ImageMagick and GD for the picture processing (package ''**php-imagick**'' and ''**php-gd**'')
