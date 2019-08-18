@@ -73,7 +73,15 @@ git clone https://github.com/movim/movim.git
 ### Dependency installation
 
 Movim requires several dependencies to work properly. These libraries are managed using [Composer](https://getcomposer.org/). 
-You can install Composer in the Movim directory using the following command.
+
+#### If you already have composer
+
+    cd movim
+    composer install 
+
+#### If you have to install manually composer
+
+You can install Composer in the Movim directory using the following command or by using your package manager:
 ```bash
 curl -sS https://getcomposer.org/installer | php
 ```  
@@ -88,7 +96,7 @@ You can also update your current Movim instance with the following lines (check 
 ```bash
 cd /var/www/movim/
 git pull # To update the Movim source-code
-php composer.phar install # To update the libraries
+composer install # To update the libraries
 ```
 If the update comes with some database changes you can run the new migrations (see bellow).
 
