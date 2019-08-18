@@ -20,7 +20,7 @@ Movim requires some dependencies to be setup properly.
      * And the PHP XML (package ''**php-xml**'')
 
 ### Debian/Ubuntu
-    apt install php-curl php-mbstring php-imagick php-gd php-pgsql php-xml
+    apt install composer php-fpm php-curl php-mbstring php-imagick php-gd php-pgsql php-xml
 
 # General behaviour
 
