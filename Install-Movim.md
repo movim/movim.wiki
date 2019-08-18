@@ -19,6 +19,9 @@ Movim requires some dependencies to be setup properly.
      * PHP ZeroMQ (package ''**php-zmq**'') until Movim 0.14 (0.14.1+ doesn't need ZeroMQ anymore)
      * And the PHP XML (package ''**php-xml**'')
 
+### Debian/Ubuntu
+    apt install php-curl php-mbstring php-imagick php-gd php-pgsql php-xml
+
 # General behaviour
 
 It's mandatory to understand the general architecture of the project to a certain extent before trying to deploy it.
