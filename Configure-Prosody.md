@@ -1,6 +1,6 @@
 The [prosody documentation](https://prosody.im/doc) is quite complete and we recommend you read it when configuring your server.
 
-## PubSub
+## PEP and PubSub
 
 Since Prosody 0.11, PubSub features required by Movim are supported, (included PEP, which is uses the a subset of PubSub).
 
