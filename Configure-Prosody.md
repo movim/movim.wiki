@@ -2,7 +2,7 @@ The [prosody documentation](https://prosody.im/doc) is quite complete and we rec
 
 ## PEP and PubSub
 
-Since Prosody 0.11, PubSub features required by Movim are supported, (included PEP, which is uses the a subset of PubSub).
+Since Prosody 0.11, PubSub features required by Movim are supported, (included PEP, which is using the a subset of PubSub).
 
 Movim requires that your PEP and PubSub modules accept a high number of items, you can do this the following way:
 
