@@ -17,7 +17,7 @@ Component "pubsub.example.com" "pubsub"
 
 You can setup multiple pubsub service by declaring multiple components with different hostnames.
 
-The default value for `max_items` in a node in Prosody is `1`. Prosody limits the *maximum* number of items that can be *configured* on a pubsub/pep node to `256` by default. Movim will attempt to set this value to `10000` and it is possible that you see errors because of this. To prevent this, you can set `pubsub_max_items` and `pep_max_items` (these should really be `_max_max_items`) in your configuration file.
+The default value for `max_items` in a node in Prosody is `1`. Prosody limits the *maximum* number of items that can be *configured* on a pubsub/pep node to `256` by default. Movim will attempt to set this value to `10000` and it is possible that you see errors because of this. To prevent this, you can set `pubsub_max_items` and `pep_max_items` in your configuration file.
 
 For more information, https://prosody.im/doc/modules/mod_pubsub.
 
