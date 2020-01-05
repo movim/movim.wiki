@@ -21,10 +21,6 @@ The default value for `max_items` in a node in Prosody is `1`. Prosody limits th
 
 For more information, https://prosody.im/doc/modules/mod_pubsub.
 
-## PEP
-
-Movim uses PEP for bookmarks, microblogging, etc.
-
 For more information, https://prosody.im/doc/modules/mod_pep.
 
 ## Contact Addresses
