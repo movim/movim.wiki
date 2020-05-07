@@ -42,6 +42,29 @@ modules:
     thumbnail: false
 ```
 
+## STURN/TURN servers
+
+Configure you server to listen on the STUN and TURN ports
+
+```yaml
+  -
+    port: 3478
+    transport: udp
+    use_turn: true
+    turn_ip: <your server ipv4>
+    module: ejabberd_stun
+  -
+    port: 5349
+    module: ejabberd_stun
+```
+
+Then add the [XEP-0215: External Service Discovery](https://xmpp.org/extensions/xep-0215.html) module support
+
+```yaml
+modules:
+  mod_stun_disco: {}
+```
+
 ## Contact Addresses
 
 You can also define contact addresses for your XMPP server, they will then be displayed in the Movim UI.
