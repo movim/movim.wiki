@@ -16,11 +16,14 @@ Movim requires some dependencies to be setup properly.
      * PHP mbtring (package ''**php-mbstring**'')
      * PHP ImageMagick and GD for the picture processing (package ''**php-imagick**'' and ''**php-gd**'')
      * Your database PHP driver (package ''**php-pgsql**'' or ''**php-mysql**'' depending on the type of database server you want to use).
-     * PHP ZeroMQ (package ''**php-zmq**'') until Movim 0.14 (0.14.1+ doesn't need ZeroMQ anymore)
      * And the PHP XML (package ''**php-xml**'')
 
 ### Debian/Ubuntu
     apt install composer php-fpm php-curl php-mbstring php-imagick php-gd php-pgsql php-xml
+
+Movim is also packaged in [the Debian repositories](https://packages.debian.org/sid/movim)
+
+    apt install movim
 
 # General behaviour
 
@@ -51,7 +54,6 @@ Movim is also [available on the official Debian repositories](https://packages.d
 ```bash
 apt install movim
 ```
-
 
 ## Development version (repository)
 
