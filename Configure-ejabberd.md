@@ -53,9 +53,6 @@ Configure you server to listen on the STUN and TURN ports
     use_turn: true
     turn_ip: <your server ipv4>
     module: ejabberd_stun
-  -
-    port: 5349
-    module: ejabberd_stun
 ```
 
 Then add the [XEP-0215: External Service Discovery](https://xmpp.org/extensions/xep-0215.html) module support
