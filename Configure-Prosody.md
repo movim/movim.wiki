@@ -36,12 +36,6 @@ The default value for `max_items` in a node in Prosody is `1`. Prosody limits th
 
 For more information, https://prosody.im/doc/modules/mod_pubsub and https://prosody.im/doc/modules/mod_pep.
 
-### Comments service
-
-Movim will automatically detect the `comments.example.org` PubSub service, if reported by the server and place community post's comment nodes there. If separate comments PubSub service is not available, the comment nodes are placet in the same PubSub servicev as post.
-
-User (post author) must have rights to create nodes in appropriate service, for now (prosody 0.11.x), only PubSub (and server) admins can this. After comment node is created, any user can publish comments in it.
-
 ## Contact Addresses
 
 https://prosody.im/doc/modules/mod_server_contact_info
