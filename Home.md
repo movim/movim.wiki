@@ -10,6 +10,17 @@ Movim requires quite specific [XEP-0060: Publish-Subscribe](https://xmpp.org/ext
   * [Configure your ejabberd server](https://github.com/movim/movim/wiki/Configure%20ejabberd)
   * [Configure your prosody server](/movim/movim/wiki/Configure%20prosody)
 
+#### Comments service
+
+When Movim is publishing an article it will try to create a related comment node.
+
+1. It will first try to find a Pubsub service called `comments.domain.name` where `domain.name` is the root domain where the post is published (`comments.movim.eu` for an article published in `news.movim.eu` for example.
+2. If this service doesn't exists, the comments node will be created on the same service where the article is published.
+
+We advice you to create such service on your XMPP server and give rights to anyone (or your XMPP users) to create nodes on it.
+
+This behavior is mostly to prevent lots of comments node to be created on Pubsub services and slow down the Movim Communities (Pubsub Atom nodes) discovery process.
+
 ## Develop 
 The whole Movim source code and the bug tracker are available on this GitHub.
 
