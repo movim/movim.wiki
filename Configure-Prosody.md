@@ -7,7 +7,7 @@ For files/images upload Movim requires HTTP upload service, for Prosody availabl
 * [mod_http_upload](https://modules.prosody.im/mod_http_upload.html)
 * [mod_http_upload_external](https://modules.prosody.im/mod_http_upload_external.html)
 
-HTTP Upliad service have to provide a few CORS headers to work with Movim:
+HTTP Upload service have to provide a few CORS headers to work with Movim:
 ```
 Access-Control-Allow-Origin: *
 Access-Control-Allow-Methods: OPTIONS, HEAD, GET, PUT
