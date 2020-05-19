@@ -34,7 +34,7 @@ You can setup multiple pubsub service by declaring multiple components with diff
 
 The default value for `max_items` in a node in Prosody is `1`. Prosody limits the *maximum* number of items that can be *configured* on a pubsub/pep node to `256` by default. Movim will attempt to set this value to `10000` and it is possible that you see errors because of this. To prevent this, you can set `pubsub_max_items` and `pep_max_items` in your configuration file.
 
-To create community (PubSub) post's comment nodes, the post's author have to be server's or pubsub's admin (Prosody 0.11.x, ACL are planned for 0.12). Posting comments into existing comment's nodes is not affected by this limit....
+To create comments nodes, the author has to be admin of the service (Prosody 0.11.x, ACL are planned for 0.12). Posting comments into existing comments nodes is not affected by this limit.
 
 For more information, https://prosody.im/doc/modules/mod_pubsub and https://prosody.im/doc/modules/mod_pep.
 
