@@ -13,7 +13,7 @@ Movim requires some dependencies to be setup properly.
      * ~~SQLite3 (recommended for smaller instances)~~ Not anymore
   * **PHP 7.0 minimum** and **PHP 7.3 minimum for Movim 0.15** with :
      * Curl (package ''**php-curl**'')
-     * PHP mbtring (package ''**php-mbstring**'')
+     * PHP mbstring (package ''**php-mbstring**'')
      * PHP ImageMagick and GD for the picture processing (package ''**php-imagick**'' and ''**php-gd**'')
      * Your database PHP driver (package ''**php-pgsql**'' or ''**php-mysql**'' depending on the type of database server you want to use).
      * And the PHP XML (package ''**php-xml**'')
