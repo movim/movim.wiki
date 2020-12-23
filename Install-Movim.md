@@ -224,7 +224,7 @@ For the rest of the configuration you can have a look at the [default configurat
 
 #### Picture proxy cache
 
-Movim is automatically proxyfying the external pictures to protect it's user IPs and prevent large pictures to be loaded without user consent.
+Movim is automatically proxyfying the external pictures to protect its user IPs and prevent large pictures to be loaded without user consent.
 This internal proxy is already asking the browser to cache the pictures for a few hours. 
 
 It is however **strongly recommended** to also setup a server side cache to prevent multiple users to request the same resource trough Movim.
