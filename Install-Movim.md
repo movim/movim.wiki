@@ -10,8 +10,7 @@ Movim requires some dependencies to be setup properly.
      * PotgreSQL (**strongly** recommended) 
      * MySQL 5.7 or higher with utf8mb4 encoding (necessary for emojis 😃 support)
      * MariaDB 10.2 or higher with utf8mb4 encoding (necessary for emojis 😃 support)
-     * ~~SQLite3 (recommended for smaller instances)~~ Not anymore
-  * **PHP 7.0 minimum** and **PHP 7.3 minimum for Movim 0.15** with :
+  * **PHP 7.3 minimum** with :
      * Curl (package ''**php-curl**'')
      * PHP mbstring (package ''**php-mbstring**'')
      * PHP ImageMagick and GD for the picture processing (package ''**php-imagick**'' and ''**php-gd**'')
@@ -41,7 +40,7 @@ So all these streams will be managed by the Movim daemon. This daemon needs to b
 
 ### Releases
 
-You can download a stable snapshot of this repository on out [Release page](https://github.com/movim/movim/releases) or follow the tags. Then follow the steps from [Dependency installation](https://github.com/movim/movim/wiki/Install-Movim#dependency-installation).
+You can simply follow the GIT tags or download a stable snapshot of this repository on our [Release page](https://github.com/movim/movim/releases). Then follow the steps from [Dependency installation](https://github.com/movim/movim/wiki/Install-Movim#dependency-installation).
 
 ### Docker 
 
@@ -49,7 +48,7 @@ You can also deploy Movim using our official [Docker Compose repository](https:/
 
 ### Debian Packages
 
-Movim is also [available on the official Debian repositories](https://packages.debian.org/sid/movim). 
+Movim is also [available on the official Debian repositories](https://packages.debian.org/sid/movim) (might be outdated). 
 
 ```bash
 apt install movim
@@ -197,11 +196,11 @@ Here is an example of generated configuration:
 
 > Enable the Proxy WebSocket module.
 
->     # a2enmod proxy_wstunnel 
+     # a2enmod proxy_wstunnel 
 
 > Add this in your configuration file (default-ssl.conf)
 
->     ProxyPass /ws/ ws://localhost:8080/
+     ProxyPass /ws/ ws://localhost:8080/
 
 Note that default-ssl.conf is the file to edit **if you enabled HTTPS**, otherwise you should edit 000-default.conf. Also remember to restart Apache to make sure your new configuration has been applied correctly. 
 
@@ -209,19 +208,41 @@ Note that default-ssl.conf is the file to edit **if you enabled HTTPS**, otherwi
 
 > Add the following configuration
 
->     location /ws/ {
->         proxy_pass http://127.0.0.1:8080/;
->         proxy_http_version 1.1;
->         proxy_set_header Upgrade $http_upgrade;
->         proxy_set_header Connection "Upgrade";
->         proxy_set_header Host $host;
->         proxy_set_header X-Real-IP $remote_addr;
->         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
->         proxy_set_header X-Forwarded-Proto https;
->         proxy_redirect off;
->     }
+     location /ws/ {
+         proxy_pass http://127.0.0.1:8080/;
+         proxy_http_version 1.1;
+         proxy_set_header Upgrade $http_upgrade;
+         proxy_set_header Connection "Upgrade";
+         proxy_set_header Host $host;
+         proxy_set_header X-Real-IP $remote_addr;
+         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+         proxy_set_header X-Forwarded-Proto https;
+         proxy_redirect off;
+     }
 
 For the rest of the configuration you can have a look at the [default configuration files that we provide](https://github.com/movim/movim/tree/master/etc).
+
+#### Picture proxy cache
+
+Movim is automatically proxyfying the external pictures to protect it's user IPs and prevent large pictures to be loaded without user consent.
+This internal proxy is already asking the browser to cache the pictures for a few hours. 
+
+It is however **strongly recommended** to also setup a server side cache to prevent multiple users to request the same resource trough Movim.
+
+To do so you can configure ```fastcgi_cache``` on nginx, [check the related documentation](http://nginx.org/en/docs/http/ngx_http_fastcgi_module.html#fastcgi_cache).
+
+Add the following configuration to your Movim virtual-host to enable the cache:
+
+    location /picture {
+        include snippets/fastcgi-php.conf;
+
+        add_header X-Cache $upstream_cache_status;
+        fastcgi_ignore_headers "Cache-Control" "Expires" "Set-Cookie";
+        fastcgi_cache nginx_cache;
+        fastcgi_cache_key $request_method$host$request_uri;
+        fastcgi_cache_valid any 1h;
+    }
+
 
 ## 5. Admin panel
 
