@@ -231,6 +231,14 @@ It is however **strongly recommended** to also setup a server side cache to prev
 
 To do so you can configure ```fastcgi_cache``` on nginx, [check the related documentation](http://nginx.org/en/docs/http/ngx_http_fastcgi_module.html#fastcgi_cache).
 
+Add this to your `nginx.conf` in the `http` section:
+
+    http {
+        …
+        fastcgi_cache_path /tmp/nginxcache levels=1:2 keys_zone=nginx_cache:100m inactive=60m;
+        fastcgi_cache_key "$scheme$request_method$host$request_uri";
+    }
+
 Add the following configuration to your Movim virtual-host to enable the cache:
 
     location /picture {
