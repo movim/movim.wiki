@@ -235,7 +235,7 @@ Add this to your `nginx.conf` in the `http` section:
 
     http {
         …
-        fastcgi_cache_path /tmp/nginxcache levels=1:2 keys_zone=nginx_cache:100m inactive=60m;
+        fastcgi_cache_path /tmp/nginx_cache levels=1:2 keys_zone=nginx_cache:100m inactive=60m;
         fastcgi_cache_key "$scheme$request_method$host$request_uri";
     }
 
