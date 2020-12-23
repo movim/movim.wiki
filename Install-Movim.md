@@ -192,7 +192,7 @@ These configurations are dynamically generated to fit your current setup. Whethe
 
 Here is an example of generated configuration:
 
-> ### For Apache
+### For Apache
 
 > Enable the Proxy WebSocket module.
 
@@ -204,7 +204,7 @@ Here is an example of generated configuration:
 
 Note that default-ssl.conf is the file to edit **if you enabled HTTPS**, otherwise you should edit 000-default.conf. Also remember to restart Apache to make sure your new configuration has been applied correctly. 
 
-> ### For Nginx
+### For Nginx
 
 > Add the following configuration
 
