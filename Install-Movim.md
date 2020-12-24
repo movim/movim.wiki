@@ -242,7 +242,7 @@ Add this to your `nginx.conf` in the `http` section:
 Add the following configuration to your Movim virtual-host to enable the cache:
 
     location /picture {
-        include snippets/fastcgi-php.conf;
+        include fastcgi_params;
 
         add_header X-Cache $upstream_cache_status;
         fastcgi_ignore_headers "Cache-Control" "Expires" "Set-Cookie";
