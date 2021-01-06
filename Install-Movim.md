@@ -248,7 +248,7 @@ Add the following configuration to your Movim virtual-host to enable the cache:
         fastcgi_ignore_headers "Cache-Control" "Expires" "Set-Cookie";
         fastcgi_cache nginx_cache;
         fastcgi_cache_key $request_method$host$request_uri;
-        fastcgi_cache_valid any 1h;
+        fastcgi_cache_valid any 7d;
     }
 
 
