@@ -182,7 +182,7 @@ If everything runs as expected you should see:
     Base URL : {public url of your pod}
     …
 
-This daemon will be killed once your console is closed. Consider using systemd or init scripts to keep the daemon running in the foreground even after your disconnection. There are example startup files, like a systemd service file, in the `etc/` directory.
+This daemon will be killed once your console is closed. Consider using systemd or init scripts to keep the daemon running in the foreground even after your disconnection. There are example startup files, like a systemd service file, in the [`etc/` directory](https://github.com/movim/movim/tree/master/etc).
 
 ## 4. Configure your web server 
 
