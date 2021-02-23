@@ -20,10 +20,6 @@ Movim requires some dependencies to be setup properly.
 ### Debian/Ubuntu
     apt install composer php-fpm php-curl php-mbstring php-imagick php-gd php-pgsql php-xml
 
-Movim is also packaged in [the Debian repositories](https://packages.debian.org/sid/movim)
-
-    apt install movim
-
 # General behaviour
 
 It's mandatory to understand the general architecture of the project to a certain extent before trying to deploy it.
