@@ -7,7 +7,7 @@ Movim requires some dependencies to be setup properly.
   * A PHP process manager like php-fpm will usually be required for Nginx
   * Root access by SSH with access to the webserver user (most of the time via the user www-data)
   * A SQL server with a schema for Movim (more info in [Database Configuration](https://github.com/edhelas/movim/wiki/Install-Movim#2-database-configuration)).
-     * PotgreSQL (**strongly** recommended) 
+     * PotgreSQL (**_strongly recommended_**) 
      * MySQL 5.7 or higher with utf8mb4 encoding (necessary for emojis 😃 support)
      * MariaDB 10.2 or higher with utf8mb4 encoding (necessary for emojis 😃 support)
   * **PHP 7.3 minimum** with :
