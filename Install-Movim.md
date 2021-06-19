@@ -250,6 +250,15 @@ Add the following configuration to your Movim virtual-host to enable the cache:
 
 ## 5. Admin panel
 
+Since the 0.19.1 version, the admin panel is available directly from the Movim UI once an admin user is logged in.
+To set a user admin login at least once (to register it in the database). You can then set him admin using the following command.
+
+    php daemon.php setAdmin {jid}
+
+The administrators will be listed on the login page of the instance.
+
+### Old behavior (before 0.19.1)
+
 Now that everything is setup, you can configure Movim using the Admin Panel at ```{your public domain}/?admin```, so if you're on your local host:
 
 `http://localhost/movim/?admin`
