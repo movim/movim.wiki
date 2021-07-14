@@ -36,7 +36,7 @@ The default value for `max_items` in a node in Prosody is `1`. Prosody limits th
 
 Prosody's limitations:
 
-* to create comment nodes, the post's author have to be admin of the service (Prosody 0.11.x, ACL are planned for 0.12), posting comments into existing comments nodes is not affected by this
+* to create comment nodes, the post's author have to be admin of the service (Prosody 0.11.x, ACL are planned for 0.12), posting comments into existing comments nodes is not affected by this ([see issue](https://issues.prosody.im/1324)).
 * Prosody doesn't support [XEP-0059](https://xmpp.org/extensions/xep-0059.html) for PubSub, thus pagination in nodes will not work ([see issue](https://issues.prosody.im/1168)).
 
 For more information, https://prosody.im/doc/modules/mod_pubsub and https://prosody.im/doc/modules/mod_pep.
