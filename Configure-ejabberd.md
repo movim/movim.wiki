@@ -168,3 +168,38 @@ As a bonus, you can add the new PubSub service to the Service Discovery configur
           - "comics.mydomain.org"
 ```
 Remember to create your DNS entries for the PubSub services and have the TLS certificate updated, and you are ready to enjoy your multi-group PubSub service.
+
+### Enforce Pubsub configuration
+
+To ensure that none of the clients will change some of the required configuration in the Pubsub and PEP nodes Movim needs, you can enforce some of them on the server side.
+
+```yaml
+append_host_config:
+  "dummy.domain":
+    modules:
+      mod_pubsub:
+        force_node_config:
+          "eu.siacs.conversations.axolotl.*":
+            access_model: open
+          "urn:xmpp:bookmarks:0":
+            access_model: whitelist
+            send_last_published_item: never
+            persist_items: true
+            max_items: infinity
+          "urn:xmpp:bookmarks:1":
+            access_model: whitelist
+            send_last_published_item: never
+            persist_items: true
+            max_items: infinity
+          "urn:xmpp:pubsub:movim-public-subscription":
+            access_model: whitelist
+            persist_items: true
+            max_items: infinity
+          "storage:bookmarks":
+            access_model: whitelist
+          "urn:xmpp:microblog:0":
+            max_items: infinity
+            access_model: presence
+            notify_retract: true
+            persist_items: true
+```
