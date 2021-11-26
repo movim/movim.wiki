@@ -1,3 +1,7 @@
+### Why are my Chatroom bookmarks not synchronized with the other XMPP clients ?
+
+Movim choose to implement the most recent XMPP standard for managing its bookmarks internally ([XEP-0402: PEP Native Bookmarks](https://xmpp.org/extensions/xep-0402.html)) whereas the other clients such as Gajim, Dino or Conversations are not using it on their current releases (most of them has already implemented XEP-0402 but it's not enabled yet).
+
 ### Does deploying a pod also deploys an XMPP server ?
 
 No it doesn't, they are two separate things. The administrator of a pod can separately decide to also provide the possibility to create an account but then a XMPP server needs to be deployed next to the Movim pod.
