@@ -202,4 +202,9 @@ append_host_config:
             access_model: presence
             notify_retract: true
             persist_items: true
+          "urn:xmpp:microblog:0:comments*":
+            max_items: infinity
+            access_model: open
+            notify_retract: true
+            persist_items: true
 ```
