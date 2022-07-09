@@ -4,7 +4,7 @@ The [prosody documentation](https://prosody.im/doc) is quite complete and we rec
 
 For files/images upload Movim requires HTTP upload service, for Prosody available as community modules:
 
-* [mod_http_upload](https://modules.prosody.im/mod_http_upload.html) -- seems that doesn't support CORS by itself [see issue](https://issues.prosody.im/865)
+* [mod_http_upload](https://modules.prosody.im/mod_http_upload.html) -- ~seems that doesn't support CORS by itself [see issue](https://issues.prosody.im/865)~ Done by Zash on [2021-02-24](https://issues.prosody.im/865#comment-6)
 * [mod_http_upload_external](https://modules.prosody.im/mod_http_upload_external.html)
 
 HTTP Upload service have to provide a few CORS headers to work with Movim:
@@ -36,7 +36,7 @@ The default value for `max_items` in a node in Prosody is `1`. Prosody limits th
 
 Prosody's limitations:
 
-* to create comment nodes, the post's author have to be admin of the service (Prosody 0.11.x, ACL are planned for 0.12), posting comments into existing comments nodes is not affected by this ([see issue](https://issues.prosody.im/1324)).
+* to create comment nodes, the post's author have to be admin of the service (Prosody 0.11.x, ACL are planned for 0.13), posting comments into existing comments nodes is not affected by this ([see issue](https://issues.prosody.im/1324)).
 * Prosody doesn't support [XEP-0059](https://xmpp.org/extensions/xep-0059.html) for PubSub, thus pagination in nodes will not work ([see issue](https://issues.prosody.im/1168)).
 
 For more information, https://prosody.im/doc/modules/mod_pubsub and https://prosody.im/doc/modules/mod_pep.
