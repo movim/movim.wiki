@@ -114,7 +114,13 @@ You can create the folders in advance and it will skip this step, or you can let
 # Use the root user to do the command
 chown www-data movim && chown www-data movim/public && chmod u+rwx movim
 ```
-You may need to run the last command for the caddy user if you are using that webserver.
+You may need to run the last command for the caddy user if you are using that http server.
+Some package managers set up caddy user to be on the www-data group so you could to run the same command except that with `chmod g+rwx movim`
+OR
+```bash
+# Use the root user to do the command
+chown caddy movim && chown caddy movim/public && chmod u+rwx movim
+```
 
 ## 2. Database Configuration 
 
