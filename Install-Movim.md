@@ -3,7 +3,7 @@ This tutorial describes the different steps you need to take to deploy Movim on 
 # Get-Started
 
 Movim requires some dependencies to be setup properly.
-  * A fully working webserver like Apache or Nginx ([version 1.3.13 minimal](http://nginx.org/en/docs/http/websocket.html))
+  * A fully working webserver like Apache, Nginx or Caddy ([version 1.3.13 minimal for nginx](http://nginx.org/en/docs/http/websocket.html))
   * A PHP process manager like php-fpm will usually be required for Nginx
   * Root access by SSH with access to the webserver user (most of the time via the user www-data)
   * A SQL server with a schema for Movim (more info in [Database Configuration](https://github.com/edhelas/movim/wiki/Install-Movim#2-database-configuration)).
@@ -114,6 +114,8 @@ You can create the folders in advance and it will skip this step, or you can let
 # Use the root user to do the command
 chown www-data movim && chown www-data movim/public && chmod u+rwx movim
 ```
+You may need to run the last command for the caddy user if you are using that webserver.
+
 ## 2. Database Configuration 
 
 Movim needs to be connected to an **existing** database to work properly. 
@@ -147,6 +149,10 @@ cp db.example.inc.php db.inc.php
 Once the database is setup create the database structure using [Phinx](https://phinx.org/).
 ```bash
 php composer.phar movim:migrate
+```
+or if you have composer installed systemwide (most likely if you installed it through your package manager)
+```bash
+composer movim:migrate
 ```
 ### Migrating from Movim 0.13.* and bellow
 Until version 0.13.* Movim was relying on [Modl](https://github.com/movim/modl). The version 0.14+ is now relying on [Eloquent](https://laravel.com/docs/master/eloquent) for the database manipulations. Movim is coming with a script to migrate easily between those two releases. Run it using.
@@ -217,6 +223,48 @@ Note that default-ssl.conf is the file to edit **if you enabled HTTPS**, otherwi
          proxy_redirect off;
      }
 
+### For Caddy
+You need of course to change the example file to your needs and usecase (like the php-fpm version would be different)
+
+```Caddyfile
+# Caddy automatically handles Certificates and updates the http connection to https
+your.domain.tld {
+	
+	encode zstd gzip #Loseless compression
+
+# Paths that the server needs to serve
+	@static path /stickers/* /cache/* /theme/* /scripts/*.js
+	
+	handle @static {
+		root * /path-to/movim/public
+		file_server
+	}
+
+# All other request go throught fpm into the movim index.php
+	handle {
+		reverse_proxy unix//run/php/php7.4-fpm.sock {
+			transport fastcgi {
+				env SCRIPT_FILENAME /path-to/movim/public/index.php
+			}
+		}
+	}
+
+# Pictures need an special php script to be served
+	handle /picture/* {
+		reverse_proxy unix//run/php/php7.4-fpm.sock {
+			transport fastcgi {
+				env SCRIPT_FILENAME /path-to/movim/public/picture/index.php
+			}
+		}
+	}
+
+# The header is automatically updated in all request made under /ws/
+	handle /ws/* {
+		reverse_proxy localhost:8080
+	}
+}
+```
+
 For the rest of the configuration you can have a look at the [default configuration files that we provide](https://github.com/movim/movim/tree/master/etc).
 
 #### Picture proxy cache
@@ -248,6 +296,7 @@ Add the following configuration to your Movim virtual-host to enable the cache:
         fastcgi_cache_valid any 7d;
     }
 
+For caddy you may want to take a look at xcaddy and compiling the server with the following modules: [cache-handler](https://github.com/caddyserver/cache-handler), [cdp-cache](https://github.com/sillygod/cdp-cache)
 
 ## 5. Admin panel
 
