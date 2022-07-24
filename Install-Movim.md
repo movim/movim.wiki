@@ -42,14 +42,6 @@ You can simply follow the GIT tags or download a stable snapshot of this reposit
 
 You can also deploy Movim using our official [Docker Compose repository](https://github.com/movim/movim_docker).
 
-### Debian Packages
-
-Movim is also [available on the official Debian repositories](https://packages.debian.org/sid/movim) (might be outdated). 
-
-```bash
-apt install movim
-```
-
 ## Development version (repository)
 
 The development version of Movim only comes with the core of the project. To install the dependencies you need to install Git to download the source codes from different repositories. 
@@ -97,7 +89,7 @@ composer install # To update the libraries
 ```
 If the update comes with some database changes you can run the new migrations (see bellow).
 
-# Installation 
+# Deployment 
 
 This part of the tutorial can be followed for the stable and testing installation. They need to be applied **in the correct order**.
 
