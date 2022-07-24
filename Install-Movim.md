@@ -229,50 +229,6 @@ Note that default-ssl.conf is the file to edit **if you enabled HTTPS**, otherwi
          proxy_redirect off;
      }
 
-### For Caddy
-You need of course to change the example file to your needs and usecase (like the php-fpm version would be different)
-
-```Caddyfile
-# Caddy automatically handles Certificates and updates the http connection to https
-your.domain.tld {
-	
-	encode zstd gzip #Loseless compression
-
-# Paths that the server needs to serve
-	@static path /stickers/* /cache/* /theme/* /scripts/*.js
-	
-	handle @static {
-		root * /path-to/movim/public
-		file_server
-	}
-
-# All other request go throught fpm into the movim index.php
-	handle {
-		reverse_proxy unix//run/php/php7.4-fpm.sock {
-			transport fastcgi {
-				env SCRIPT_FILENAME /path-to/movim/public/index.php
-			}
-		}
-	}
-
-# Pictures need an special php script to be served
-	handle /picture/* {
-		reverse_proxy unix//run/php/php7.4-fpm.sock {
-			transport fastcgi {
-				env SCRIPT_FILENAME /path-to/movim/public/picture/index.php
-			}
-		}
-	}
-
-# The header is automatically updated in all request made under /ws/
-	handle /ws/* {
-		reverse_proxy localhost:8080
-	}
-}
-```
-
-For the rest of the configuration you can have a look at the [default configuration files that we provide](https://github.com/movim/movim/tree/master/etc).
-
 #### Picture proxy cache
 
 Movim is automatically proxyfying the external pictures to protect its user IPs and prevent large pictures to be loaded without user consent.
@@ -301,6 +257,52 @@ Add the following configuration to your Movim virtual-host to enable the cache:
         fastcgi_cache_key $request_method$host$request_uri;
         fastcgi_cache_valid any 7d;
     }
+
+### For Caddy
+You need of course to change the example file to your needs and usecase (like the php-fpm version would be different)
+
+```Caddyfile
+# Caddy automatically handles Certificates and updates the http connection to https
+your.domain.tld {
+	
+	encode zstd gzip #Loseless compression
+
+        # Paths that the server needs to serve
+	@static path /stickers/* /cache/* /theme/* /scripts/*.js
+	
+	handle @static {
+		root * /path-to/movim/public
+		file_server
+	}
+
+        # All other request go throught fpm into the movim index.php
+	handle {
+		reverse_proxy unix//run/php/php7.4-fpm.sock {
+			transport fastcgi {
+				env SCRIPT_FILENAME /path-to/movim/public/index.php
+			}
+		}
+	}
+
+        # Pictures need an special php script to be served
+	handle /picture/* {
+		reverse_proxy unix//run/php/php7.4-fpm.sock {
+			transport fastcgi {
+				env SCRIPT_FILENAME /path-to/movim/public/picture/index.php
+			}
+		}
+	}
+
+        # The header is automatically updated in all request made under /ws/
+	handle /ws/* {
+		reverse_proxy localhost:8080
+	}
+}
+```
+
+For the rest of the configuration you can have a look at the [default configuration files that we provide](https://github.com/movim/movim/tree/master/etc).
+
+### Picture cache
 
 For caddy you may want to take a look at xcaddy and compiling the server with the following modules: [cache-handler](https://github.com/caddyserver/cache-handler), [cdp-cache](https://github.com/sillygod/cdp-cache)
 
