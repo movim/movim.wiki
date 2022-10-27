@@ -1,4 +1,8 @@
-This tutorial describes the different steps you need to take to deploy Movim on your webserver. It can be followed from version 0.9 (included).
+## This page is useful until the v0.20 of Movim. Since the version v0.21 please follow the up-to-date instruction directly in the [INSTALL.md](https://github.com/movim/movim/blob/master/INSTALL.md) file at the root of the project.
+
+***
+
+This tutorial describes the different steps you need to take to deploy Movim on your webserver.
 
 # Get-Started
 
