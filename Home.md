@@ -2,7 +2,7 @@ On this Wiki you can find all the documentation relative to the Movim project.
 
 ## Install 
 
-### 1. [Install Movim](https://github.com/edhelas/movim/wiki/Install-Movim)
+### 1. [Install Movim](https://github.com/movim/movim/blob/master/INSTALL.md)
 
 ### 2. Configure your XMPP server
 
