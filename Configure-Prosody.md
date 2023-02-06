@@ -28,11 +28,14 @@ pep_max_items = 10000
 -- For your PubSub component
 Component "pubsub.example.com" "pubsub"
     pubsub_max_items = 10000
+    expose_publisher = true
 ```
 
-You can setup multiple pubsub service by declaring multiple components with different hostnames.
+You can setup multiple Pubsub service by declaring multiple components with different hostnames.
 
-The default value for `max_items` in a node in Prosody is `1`. Prosody limits the *maximum* number of items that can be *configured* on a pubsub/pep node to `256` by default. Movim will attempt to set this value to `10000` and it is possible that you see errors because of this. To prevent this, you can set `pubsub_max_items` and `pep_max_items` in your configuration file.
+The default value for `max_items` in a node in Prosody is `1`. Prosody limits the *maximum* number of items that can be *configured* on a Pubsub/PEP node to `256` by default. To change this, you can set `pubsub_max_items` and `pep_max_items` in your configuration file.
+
+`expose_publisher = true` is also required to allow Movim to know the original JID of the posts and comments/likes and trust them. Please also follow the [`comments.domain.name` advice](https://github.com/movim/movim/wiki#comments-service) and configure it the same way 
 
 Prosody's limitations:
 
