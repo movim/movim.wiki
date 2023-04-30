@@ -199,7 +199,6 @@ append_host_config:
             access_model: whitelist
           "urn:xmpp:microblog:0":
             max_items: infinity
-            access_model: presence
             notify_retract: true
             persist_items: true
           "urn:xmpp:microblog:0:comments*":
