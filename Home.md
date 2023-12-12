@@ -26,6 +26,6 @@ This behavior is mostly to prevent lots of comments node to be created on Pubsub
 
 The whole Movim source code and the bug tracker are available on this GitHub.
 
-If you want to know more about the Movim framework have a look at the [Movim Core Architecture](https://github.com/edhelas/movim/wiki/Movim-Core-Architecture) and [Anatomy of a Widget](https://github.com/edhelas/movim/wiki/Anatomy-of-a-Widget) pages.
+If you want to know more about the Movim framework have a look at the [Movim Core Architecture](https://github.com/movim/movim/wiki/Movim-Core-Architecture) and [Anatomy of a Widget](https://github.com/edhelas/movim/wiki/Anatomy-of-a-Widget) pages.
 
-To communicate with the XMPP network Movim is using its own XMPP library called Moxl. You can find more documentation here: Moxl - [Movim XMPP Library](https://github.com/movim/movim/tree/master/lib/moxl).
+To communicate with the XMPP network Movim is using its own XMPP library called Moxl. You can find more documentation here: Moxl - [Movim XMPP Library](https://github.com/movim/movim/tree/master/src/Moxl).
