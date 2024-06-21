@@ -1,6 +1,6 @@
 ## HTTP Upload
 
-Movim requires a few CORS headers to be included by the HTTP Upload service. ejabberd 17.04 and newer can be configured to do this, like in the following example:
+Up to the version 0.24, Movim required a few CORS headers to be included by the HTTP Upload service. The 0.25 is coming with an internal file-upload proxy that makes this configuration obsolete.
 
 ```yaml
 # For ejabberd >= 17.12
