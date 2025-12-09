@@ -9,8 +9,6 @@ On this Wiki you can find all the documentation relative to the Movim project.
   * [Configure your ejabberd server](/movim/movim/wiki/Configure%20ejabberd)
   * [Configure your prosody server](/movim/movim/wiki/Configure%20prosody)
 
-Movim requires quite specific [XEP-0060: Publish-Subscribe](https://xmpp.org/extensions/xep-0060.html) support. Make sure you server supports all of the features [listed on this page](https://github.com/movim/movim/tree/master/lib/moxl#user-content-pubsub-support).
-
 #### Comments service
 
 When Movim is publishing an article it will try to create a related comment node.
