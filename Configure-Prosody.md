@@ -31,7 +31,7 @@ The default value for `max_items` in a node in Prosody is `1`. Prosody limits th
 
 You must configure this the `comments.domain.name` service to allow anyone to create a comments node on it.
 
-```
+```lua
 Component "comments.domain.name" "pubsub"
   add_permissions = {
       ["prosody:guest"] = { "pubsub:create-node" }
