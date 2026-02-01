@@ -37,6 +37,7 @@ You must configure this the `comments.domain.name` service to allow anyone to cr
 
 ```lua
 Component "comments.domain.name" "pubsub"
+  expose_publisher = true
   add_permissions = {
       ["prosody:guest"] = { "pubsub:create-node" }
   }
