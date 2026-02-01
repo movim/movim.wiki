@@ -27,7 +27,11 @@ You can setup multiple Pubsub service by declaring multiple components with diff
 
 The default value for `max_items` in a node in Prosody is `1`. Prosody limits the *maximum* number of items that can be *configured* on a Pubsub/PEP node to `256` by default. To change this, you can set `pubsub_max_items` and `pep_max_items` in your configuration file.
 
-`expose_publisher = true` is also required to allow Movim to know the original JID of the posts and comments/likes and trust them. Please also follow the [`comments.domain.name` advice](https://github.com/movim/movim/wiki#comments-service) and configure it the same way 
+`expose_publisher = true` is also required to allow Movim to know the original JID of the posts and comments/likes and trust them. 
+
+### `comments.domain.name` service
+
+Follow the [`comments.domain.name` advice](https://github.com/movim/movim/wiki#comments-service) and configure it with `expose_publisher = true` as well to ensure that Movim knows the JID of the comments and likes authors.
 
 You must configure this the `comments.domain.name` service to allow anyone to create a comments node on it.
 
