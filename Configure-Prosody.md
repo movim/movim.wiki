@@ -29,7 +29,7 @@ The default value for `max_items` in a node in Prosody is `1`. Prosody limits th
 
 `expose_publisher = true` is also required to allow Movim to know the original JID of the posts and comments/likes and trust them. 
 
-### `comments.domain.name` service
+### Configuration of the comments service
 
 Follow the [`comments.domain.name` advice](https://github.com/movim/movim/wiki#comments-service) and configure it with `expose_publisher = true` as well to ensure that Movim knows the JID of the comments and likes authors.
 
