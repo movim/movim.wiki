@@ -29,12 +29,26 @@ The default value for `max_items` in a node in Prosody is `1`. Prosody limits th
 
 `expose_publisher = true` is also required to allow Movim to know the original JID of the posts and comments/likes and trust them. Please also follow the [`comments.domain.name` advice](https://github.com/movim/movim/wiki#comments-service) and configure it the same way 
 
-Prosody's limitations:
+You must configure this the `comments.domain.name` service to allow anyone to create a comments node on it.
 
-* to create comment nodes, the post's author have to be admin of the service (Prosody 0.11.x, ACL are planned for 0.13), posting comments into existing comments nodes is not affected by this ([see issue](https://issues.prosody.im/1324)).
+```
+Component "comments.domain.name" "pubsub"
+  add_permissions = {
+      ["prosody:guest"] = { "pubsub:create-node" }
+  }
+```
+
+More information there: https://prosody.im/doc/modules/mod_pubsub#common-permission-configurations
+
+
+
+Prosody's limitations:
+ 
 * Prosody doesn't support [XEP-0059](https://xmpp.org/extensions/xep-0059.html) for PubSub, thus pagination in nodes will not work ([see issue](https://issues.prosody.im/1168)).
 
 For more information, https://prosody.im/doc/modules/mod_pubsub and https://prosody.im/doc/modules/mod_pep.
+
+
 
 ## Contact Addresses
 
