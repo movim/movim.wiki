@@ -59,10 +59,7 @@ modules:
 
 ## PubSub
 
-You should use ejabberd 14.12 or newer, as the PEP support in older versions is buggy.
-
-Then, ejabberd's PubSub configuration should be tweaked a bit in order to make it work well with Movim. For example, Movim uses PEP nodes for microblogging, and by default, ejabberd stores only the most recent posting. ejabberd allows Movim to increase the number of stored items per PubSub node, but only to up to a maximum
-of 10 items by default. A PubSub setup such as the following takes care of these and other issues:
+Movim uses PEP nodes for microblogging, by default, ejabberd stores only the most recent posting. ejabberd allows Movim to increase the number of stored items per PubSub node, but only to up to a maximum of 10 items by default. A PubSub setup such as the following takes care of these and other issues:
 ```yaml
 modules:
   # [...]
@@ -78,7 +75,7 @@ modules:
       - "flat"
       - "pep" # Requires mod_caps.
 ```
-### How to configure multiple PubSub services on one domain
+### Configure multiple PubSub services on one domain
 
 #### ejabberd 17.08 and newer
 
