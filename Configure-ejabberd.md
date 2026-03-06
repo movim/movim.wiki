@@ -77,11 +77,12 @@ modules:
 ```
 ### Configure multiple PubSub services on one domain
 
-Use `hosts` option of pubsub module, e.g.:
+Use `hosts` option of pubsub module, this is where you also add your Spaces service, e.g.:
 ```yaml
 modules:
   mod_pubsub:
     hosts:
+      - "spaces.@HOST@"
       - "news.@HOST@"
       - "comics.@HOST@"
       - "nsfw.@HOST@"
